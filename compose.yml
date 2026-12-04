@@ -1,0 +1,10 @@
+services:
+  flowboard:
+    build: .
+    image: flowboard:local
+    container_name: flowboard
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FLOWBOARD_PORT:-8090}:8090"
+    volumes:
+      - ./data:/data

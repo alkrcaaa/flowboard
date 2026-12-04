@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%230b0f17%22/%3E%3Cpath d=%22M3 5h4v3H3zM9 8h4v3H9zM7 6.5h1.5V9.5H9%22 stroke=%22%2338bdf8%22 stroke-width=%221.3%22 fill=%22none%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <h1 class="brand">Flowboard</h1>
+  <span class="btitle" id="bTitle" title="Aktif çalışma alanı"></span>
+  <span class="subtools" id="modeChip" hidden></span>
+  <span class="subtools" id="penOpts" hidden></span>
+  <div class="grp">
+    <button type="button" id="undoB" title="Geri al (Ctrl+Z)">↶ Geri</button>
+    <button type="button" id="redoB" title="Yinele (Ctrl+Shift+Z)">↷</button>
+  </div>
+  <button class="btn play" type="button" id="playB" title="Akışı oynat (O)" hidden>▶ Oynat<kbd>O</kbd></button>
+  <span class="sp"></span>
+  <span class="saved" id="saved"></span>
+  <div class="grp">
+    <button type="button" id="zOut" title="Uzaklaş (-)">−</button>
+    <button type="button" id="zFit" title="Tümünü sığdır (0)"><span id="zoomLbl">100%</span></button>
+    <button type="button" id="zIn" title="Yakınlaş (+)">+</button>
+  </div>
+  <button class="btn" type="button" id="lockB" title="Görünümü kilitle (ekranı sabit tut)">Sabit</button>
+  <button class="btn" type="button" id="legendB" title="Semboloji / Lejant (L)">Lejant</button>
+  <button class="btn" type="button" id="panelB" title="Sağ panel (I)">Panel</button>
+  <button class="btn" type="button" id="fsB" title="Tam ekran (F)">Tam ekran</button>
+  <button class="btn ib-bar" type="button" id="themeB" title="Tema değiştir (Koyu / Açık)" aria-label="Tema değiştir"></button>
+  <input type="file" id="imgF" accept="image/*" hidden>
+</header>
+
+<div class="player" id="player" hidden>
+  <div class="prow" id="plScn"></div>
+  <div class="prow"><span id="plCtl" class="prow"></span><span class="progress" id="plProg"></span></div>
+  <div class="prow chain" id="plChain"></div>
+</div>
+
+<main class="app">
+  <aside id="ws">
+    <div class="ws-head">
+      <span class="ws-ttl">Workspace</span>
+      <div class="ws-acts">
+        <button type="button" class="ws-add" id="wsNewFlow" title="Yeni akış oluştur">+ Akış</button>
+        <button type="button" class="ws-add" id="wsNewNote" title="Yeni not tahtası oluştur">+ Not</button>
+      </div>
+    </div>
+    <form class="ws-form" id="wsForm" hidden>
+      <input type="text" id="wsInput" placeholder="Ad yaz…" maxlength="60" autocomplete="off">
+      <div class="ws-form-row">
+        <button type="submit" class="btn ws-ok">Oluştur</button>
+        <button type="button" class="btn ws-cancel" id="wsCancel">İptal</button>
+      </div>
+    </form>
+    <div class="ws-list" id="wsList"></div>
+  </aside>
+  <div id="cv" data-tool="select">
+    <button type="button" class="ws-tab" id="wsTab" title="Workspace aç / kapat (W)">‹</button>
+    <div id="world">
+      <div id="lanes"></div>
+      <div id="images"></div>
+      <svg class="layer" id="edges" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="labels"></div>
+      <div id="nodes"></div>
+      <div id="notes"></div>
+      <svg class="layer" id="hdl" xmlns="http://www.w3.org/2000/svg"></svg>
+      <svg class="layer" id="play" xmlns="http://www.w3.org/2000/svg"><circle class="tk-ring" id="tkRing" r="13" style="display:none"/><circle class="tk" id="tk" r="7" style="display:none"/></svg>
+      <div class="tk-tag" id="tkTag" hidden></div>
+      <svg class="layer" id="ink" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div class="legend" id="legend" hidden></div>
+    <div class="cv-dock" id="cvDock" role="toolbar" aria-label="Tuval araçları">
+      <button type="button" data-tool="select" title="Seç / taşı (V)">Seç</button>
+      <button type="button" data-tool="box" title="Kutu çiz (B)">Kutu</button>
+      <button type="button" data-tool="note" title="Yapışkan not (N)">Not</button>
+      <button type="button" data-tool="arrow" title="Ok çek (A)">Ok</button>
+      <button type="button" data-tool="pen" title="Kalem (P)">Kalem</button>
+      <button type="button" data-tool="eraser" title="Silgi (E)">Silgi</button>
+      <i class="dock-sep"></i>
+      <button type="button" data-dock="lane" title="Yeni aşama (Kulvar) ekle">+ Aşama</button>
+      <button type="button" data-dock="img" title="Görsel / PNG ekle">Görsel</button>
+    </div>
+    <div class="ctx" id="ctxMenu" hidden></div>
+    <div class="pl-sub" id="plSub" hidden></div>
+    <div class="toast" id="toast" hidden></div>
+    <div class="help">boş alanı ya da orta tuşla sürükle: kaydır · tekerlek: yakınlaş / uzaklaş · sağ tık: menü · Ctrl+V: görsel yapıştır</div>
+  </div>
+  <aside id="insp"></aside>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
