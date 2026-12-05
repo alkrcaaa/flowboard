@@ -59,6 +59,13 @@
       </div>
     </form>
     <div class="ws-list" id="wsList"></div>
+    <div class="ws-foot" id="wsFoot">
+      <div class="ws-me"><span id="meName"></span><span class="ws-role" id="meRole"></span></div>
+      <div class="ws-foot-acts">
+        <button type="button" class="ws-add" id="setB" title="Ayarlar ve kullanıcılar" hidden>Ayarlar</button>
+        <button type="button" class="ws-add" id="logoutB" title="Oturumu kapat">Çıkış</button>
+      </div>
+    </div>
   </aside>
   <div id="cv" data-tool="select">
     <button type="button" class="ws-tab" id="wsTab" title="Workspace aç / kapat (W)">‹</button>
@@ -79,6 +86,7 @@
       <button type="button" data-tool="select" title="Seç / taşı (V)">Seç</button>
       <button type="button" data-tool="box" title="Kutu çiz (B)">Kutu</button>
       <button type="button" data-tool="note" title="Yapışkan not (N)">Not</button>
+      <button type="button" data-tool="text" title="Metin alanı çiz (T)">Metin</button>
       <button type="button" data-tool="arrow" title="Ok çek (A)">Ok</button>
       <button type="button" data-tool="pen" title="Kalem (P)">Kalem</button>
       <button type="button" data-tool="eraser" title="Silgi (E)">Silgi</button>
@@ -93,6 +101,23 @@
   </div>
   <aside id="insp"></aside>
 </main>
+
+<div class="modal-bg" id="setModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="modal-hd"><h2 id="setTitle">Ayarlar · Kullanıcılar</h2><button type="button" class="x" id="setClose" title="Kapat">×</button></div>
+    <form class="u-form" id="uForm">
+      <div class="two">
+        <div class="fld"><label for="nuName">Kullanıcı adı</label><input type="text" id="nuName" placeholder="ör. ahmet" autocomplete="off" required></div>
+        <div class="fld"><label for="nuRole">Yetki</label><select id="nuRole"><option value="user">Kullanıcı</option><option value="admin">Admin</option></select></div>
+      </div>
+      <div class="fld"><label for="nuPass">Şifre (en az 8, 12+ karakter önerilir)</label><input type="password" id="nuPass" autocomplete="new-password" required></div>
+      <div class="u-err" id="uErr" hidden></div>
+      <button type="submit" class="btn u-sub">Kullanıcı oluştur</button>
+    </form>
+    <div class="h3">Kayıtlı kullanıcılar</div>
+    <div class="u-list" id="uList"></div>
+  </div>
+</div>
 
 <script src="app.js"></script>
 </body>

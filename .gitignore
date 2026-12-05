@@ -1,3 +1,6 @@
 data/
 node_modules/
 .playwright-mcp/
+.code-review-graph/
+CLAUDE.local.md
+compose.override.yml

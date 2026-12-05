@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giriş — Flowboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%230b0f17%22/%3E%3Cpath d=%22M3 5h4v3H3zM9 8h4v3H9zM7 6.5h1.5V9.5H9%22 stroke=%22%2338bdf8%22 stroke-width=%221.3%22 fill=%22none%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="login-hd">
+      <h1>Flowboard</h1>
+      <p>Devam etmek için giriş yap</p>
+    </div>
+    <form id="loginForm" class="login-form">
+      <div class="fld">
+        <label for="uName">Kullanıcı adı</label>
+        <input type="text" id="uName" name="username" autocomplete="username" required autofocus>
+      </div>
+      <div class="fld">
+        <label for="uPass">Şifre</label>
+        <input type="password" id="uPass" name="password" autocomplete="current-password" required>
+      </div>
+      <div class="login-err" id="loginErr" hidden></div>
+      <button type="submit" class="btn login-btn" id="loginBtn">Giriş yap</button>
+    </form>
+  </main>
+  <script src="login.js"></script>
+</body>
+</html>

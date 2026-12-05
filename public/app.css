@@ -1,4 +1,4 @@
-/* Design tokens: dark /* Tokens: PAIM MRP DESIGN-DNA (paim-ui tokens, PMC brand accent), same as the static flow diagram. */ light theme with blue accent */
+/* Tokens: PAIM MRP DESIGN-DNA (paim-ui tokens, PMC brand accent), same as the static flow diagram. */
 :root {
   --font-sans: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'Source Code Pro', ui-monospace, Menlo, monospace;
@@ -70,6 +70,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .seg button:last-child { border-right: 0; }
 .seg button[aria-pressed="true"] { background: var(--surface-3); color: var(--text); box-shadow: inset 0 -2px 0 var(--text-2); }
 .seg button[data-tone="err"][aria-pressed="true"] { box-shadow: inset 0 -2px 0 var(--danger); }
+.plsel { height: 30px; padding: 0 8px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 12.5px; max-width: 320px; }
 .stepper { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); }
 .stepper button { border: 0; background: none; width: 28px; height: 28px; cursor: pointer; color: var(--text-2); font-size: 15px; }
 .stepper b { font: 600 13px var(--font-mono); min-width: 20px; text-align: center; }
@@ -140,7 +141,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #cv[data-tool="pen"], #cv[data-tool="note"], #cv[data-tool="box"], #cv[data-tool="arrow"] { cursor: crosshair; }
 #cv[data-tool="eraser"] { cursor: cell; }
 #world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
-.lane { position: absolute; border-bottom: 1px solid var(--border); }
+.lane { position: absolute; box-sizing: border-box; border: 5px solid color-mix(in srgb, var(--text) 38%, transparent) !important; border-top-width: 0 !important; }
+.lane:first-child { border-top-width: 5px !important; }
 .lane:nth-child(even) { background: var(--lane-alt); }
 .lane.ext { background-image: repeating-linear-gradient(135deg, transparent 0 9px, var(--lane-alt) 9px 10px); }
 .lane-lbl { position: absolute; left: 14px; top: 0; bottom: 0; width: 210px; display: flex; flex-direction: column; justify-content: center; pointer-events: auto; cursor: pointer; }
@@ -194,6 +196,11 @@ svg.layer { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overfl
 .note .del-n:hover { background: rgba(244,63,94,.16); color: var(--danger); }
 .note .port { z-index: 2; }
 .note.trans { background: transparent !important; box-shadow: none; border: 1px dashed var(--border-strong); color: var(--text); }
+.note.plain { border-color: transparent; }
+.note.plain:hover, .note.plain.sel { border-color: var(--border-strong); }
+.note.plain .grip { opacity: 0; transition: opacity .12s; }
+.note.plain:hover .grip, .note.plain.sel .grip { opacity: 1; }
+.note.plain textarea { font-weight: 600; line-height: 1.25; padding: 2px 6px 6px; }
 .note.trans .grip { background: linear-gradient(var(--border-strong), var(--border-strong)) center/36px 2px no-repeat; }
 .note.trans .pin, .note.trans .del-n { color: var(--muted); }
 .note.trans .rz { background: linear-gradient(135deg, transparent 50%, var(--border-strong) 50%); }
@@ -248,6 +255,8 @@ svg.layer { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overfl
 .sec.saha { --c: var(--ok); }
 .sec.kys { --c: var(--info); }
 .sec.teyit { --c: var(--warn); }
+.sec.karar { --c: var(--text); }
+.sec.soru { --c: var(--danger); border-left-style: dashed; }
 .sec.cond { --c: var(--text-2); border-left-style: dashed; }
 .sec ul { margin: 0; padding-left: 18px; }
 .sec li { margin: 3px 0; color: var(--text-2); }
@@ -320,3 +329,39 @@ input[type="color"] { width: 34px; height: 30px; padding: 1px; border: 1px solid
 .kys { color: var(--text-2); font-size: 12.5px; }
 .keys { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 12px; color: var(--text-2); }
 .keys span:nth-child(odd) { font: 600 11px var(--font-mono); color: var(--text); }
+
+/* ---------- workspace footer, settings modal & login ---------- */
+.ws-foot { flex: none; border-top: 1px solid var(--border); padding: 9px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; background: var(--surface-2); }
+.ws-me { min-width: 0; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--text); }
+.ws-me span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ws-role { font: 600 9.5px var(--font-mono); text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 1px 4px; }
+.ws-role:empty { display: none; }
+.ws-foot-acts { display: flex; gap: 4px; flex: none; }
+.modal-bg { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal-bg[hidden] { display: none; }
+.modal { width: 100%; max-width: 440px; max-height: 85vh; overflow: auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 16px 18px; box-shadow: 0 18px 48px rgba(0,0,0,.5); }
+.modal-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.modal-hd h2 { margin: 0; font-size: 16px; }
+.u-form { display: grid; gap: 8px; }
+.u-sub { justify-content: center; border-color: var(--accent); color: var(--accent); font-weight: 600; margin-top: 4px; }
+.u-err, .login-err { color: var(--danger); font-size: 12px; padding: 6px 8px; border: 1px solid var(--danger); border-radius: 6px; background: color-mix(in srgb, var(--danger) 10%, transparent); }
+.u-list { display: grid; gap: 6px; }
+.u-row { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-2); }
+.u-row .u-name { flex: 1; font-weight: 600; font-size: 13px; }
+.u-row .u-tag { font: 600 10px var(--font-mono); text-transform: uppercase; color: var(--muted); }
+.u-row .u-tag.adm { color: var(--accent); }
+.login-page { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; background: radial-gradient(circle at 50% 25%, var(--accent-subtle), transparent 60%), var(--page); }
+.login-card { width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 24px; box-shadow: 0 16px 42px rgba(0,0,0,.45); }
+.login-hd h1 { margin: 0; font-size: 20px; color: var(--accent); letter-spacing: -.01em; }
+.login-hd p { margin: 4px 0 16px; color: var(--muted); font-size: 13px; }
+.login-form { display: grid; gap: 12px; }
+.login-btn { justify-content: center; height: 36px; border-color: var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 700; margin-top: 4px; }
+.login-btn:hover { color: var(--accent-ink); opacity: .92; }
+
+/* Player question modal (dynamic boards) */
+.pl-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.45); }
+.pl-modal[hidden] { display: none; }
+.pl-box { width: min(460px, 92vw); padding: 22px 24px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+.pl-q { font-size: 17px; line-height: 1.4; margin-bottom: 18px; color: var(--text); }
+.pl-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.pl-btns .pbtn { flex: 1 1 180px; justify-content: center; height: auto; min-height: 40px; padding: 9px 14px; white-space: normal; text-align: center; line-height: 1.3; font-size: 14px; }

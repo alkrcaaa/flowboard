@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMC Üretim Akışı — İş Emri Merkezli (10. Saha Ziyareti)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens: PAIM MRP DESIGN-DNA (paim-ui tokens, PMC brand accent). */
+:root {
+  --font-sans: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Source Code Pro', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --r-xs: 4px; --r-sm: 6px; --r-md: 8px; --r-lg: 12px;
+  --colw: 148px; --nodew: 130px; --nodeh: 62px; --laneh: 100px; --labw: 184px;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+[data-theme="dark"] {
+  --page: #0b0f17; --surface: #12151c; --surface-2: #181d28; --surface-3: #1f2533;
+  --border: #222938; --border-strong: #2a3444;
+  --text: #e6edf3; --text-2: #cbd5e1; --muted: #94a3b8;
+  --accent: #fba23f; --accent-subtle: rgba(251,162,63,.13); --accent-ink: #1a1206;
+  --mark: #818cf8;
+  --ok: #10b981; --warn: #f59e0b; --warn-bg: rgba(245,158,11,.12);
+  --danger: #f43f5e; --danger-bg: rgba(244,63,94,.12);
+  --info: #38bdf8; --info-bg: rgba(56,189,248,.12);
+  --lane-alt: rgba(255,255,255,.018);
+}
+[data-theme="light"] {
+  --page: #fafafa; --surface: #ffffff; --surface-2: #f8fafc; --surface-3: #f1f5f9;
+  --border: #e2e8f0; --border-strong: #cbd5e1;
+  --text: #0f172a; --text-2: #334155; --muted: #64748b;
+  --accent: #e07c08; --accent-subtle: rgba(224,124,8,.10); --accent-ink: #ffffff;
+  --mark: #6366f1;
+  --ok: #16a34a; --warn: #b45309; --warn-bg: #fef3c7;
+  --danger: #dc2626; --danger-bg: #fee2e2;
+  --info: #0284c7; --info-bg: #f0f9ff;
+  --lane-alt: rgba(15,23,42,.022);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--page); color: var(--text); }
+body { font: 400 14px/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; }
+.mono { font-family: var(--font-mono); }
+a { color: var(--info); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- header ---------- */
+.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+  padding: 28px 32px 18px; border-bottom: 1px solid var(--border); }
+.top h1 { margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
+.top h1 .light { font-weight: 400; color: var(--muted); }
+.meta { margin-top: 6px; color: var(--muted); font: 400 12px/1.5 var(--font-mono); }
+.meta b { color: var(--text-2); font-weight: 600; }
+.badge-mark { display: inline-block; font: 600 11px/1 var(--font-mono); letter-spacing: .08em;
+  color: var(--mark); border: 1px solid var(--mark); border-radius: var(--r-xs); padding: 3px 6px; margin-right: 10px; vertical-align: 6px; }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 32px; min-width: 32px; padding: 0 10px; background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm); cursor: pointer; transition: border-color .15s ease-out, background .15s ease-out; font-size: 13px; }
+.icon-btn:hover { border-color: var(--muted); }
+.icon-btn svg { width: 15px; height: 15px; }
+.icon-btn[disabled] { opacity: .4; cursor: default; }
+
+/* ---------- tabs ---------- */
+.tabs { display: flex; gap: 0; padding: 0 32px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.tab { background: none; border: 0; padding: 11px 16px 10px; cursor: pointer; color: var(--muted);
+  font-weight: 600; font-size: 13px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+.tab .count { font: 600 11px var(--font-mono); color: var(--muted); margin-left: 6px; }
+.view { display: none; }
+.view.on { display: block; animation: enter .18s var(--ease); }
+@keyframes enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- control rows ---------- */
+.rows { padding: 14px 32px 0; display: grid; gap: 10px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.row-label { font: 600 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em;
+  color: var(--muted); width: 92px; flex: none; }
+.chip-tg { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 11px;
+  border: 1px solid var(--border-strong); border-radius: var(--r-sm); background: var(--surface);
+  cursor: pointer; font-size: 13px; color: var(--text-2); transition: all .15s ease-out; }
+.chip-tg::before { content: ""; width: 8px; height: 8px; border-radius: 2px; border: 1px solid var(--muted); }
+.chip-tg[aria-pressed="true"] { color: var(--text); border-color: var(--text-2); background: var(--surface-3); }
+.chip-tg[aria-pressed="true"]::before { background: var(--text); border-color: var(--text); }
+.chip-tg[disabled] { opacity: .4; cursor: default; }
+.seg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: var(--r-sm); overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: none; height: 28px; padding: 0 12px; cursor: pointer; font-size: 13px; color: var(--text-2); border-right: 1px solid var(--border); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--surface-3); color: var(--text); box-shadow: inset 0 -2px 0 var(--text-2); }
+.seg button[data-tone="err"][aria-pressed="true"] { box-shadow: inset 0 -2px 0 var(--danger); }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: var(--r-sm); background: var(--surface); }
+.stepper button { border: 0; background: none; width: 28px; height: 28px; cursor: pointer; color: var(--text-2); font-size: 15px; }
+.stepper span { font: 600 13px var(--font-mono); min-width: 22px; text-align: center; }
+.hint { color: var(--muted); font-size: 12px; }
+
+/* ---------- number chain ---------- */
+.chain { display: flex; align-items: stretch; gap: 0; overflow-x: auto; padding-bottom: 2px; }
+.link { position: relative; min-width: 132px; padding: 6px 12px 7px; border: 1px solid var(--border); background: var(--surface);
+  margin-right: 18px; border-radius: var(--r-xs); cursor: default; transition: border-color .15s ease-out, background .15s ease-out; }
+.link:not(:last-child)::after { content: ""; position: absolute; right: -15px; top: 50%; width: 12px; height: 1px; background: var(--border-strong); }
+.link:not(:last-child)::before { content: ""; position: absolute; right: -15px; top: calc(50% - 3px); border: 3px solid transparent; border-left-color: var(--border-strong); transform: translateX(3px); }
+.link .k { font: 600 10px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.link .v { font: 600 13px/1.5 var(--font-mono); color: var(--muted); white-space: nowrap; }
+.link.filled { border-color: var(--border-strong); }
+.link.filled .v { color: var(--text); }
+.link.flash { animation: flash .9s var(--ease); }
+@keyframes flash { 0% { background: var(--accent-subtle); border-color: var(--accent); } 100% { background: var(--surface); } }
+.link:hover { border-color: var(--info); }
+
+/* ---------- player ---------- */
+.player { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn-primary { height: 32px; padding: 0 16px; border-radius: var(--r-sm); border: 1px solid var(--accent);
+  background: var(--accent); color: var(--accent-ink); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.btn-primary svg { width: 14px; height: 14px; }
+.scrub { flex: 1; min-width: 160px; accent-color: var(--text-2); }
+.progress { font: 600 12px var(--font-mono); color: var(--text-2); min-width: 120px; text-align: right; }
+
+/* ---------- diagram ---------- */
+.diagram-wrap { margin: 14px 32px 0; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); position: relative; }
+.diagram-tools { position: absolute; right: 10px; top: 10px; z-index: 6; display: flex; gap: 6px; }
+.scroller { overflow: auto; max-height: 78vh; border-radius: var(--r-md); scroll-behavior: smooth; }
+.canvas { display: flex; width: max-content; }
+.lanes-col { position: sticky; left: 0; z-index: 5; width: var(--labw); flex: none; background: var(--surface); border-right: 1px solid var(--border-strong); }
+.lane-label { height: var(--laneh); padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; }
+.lane-label:last-child { border-bottom: 0; }
+.lane-label .n { font: 600 10px var(--font-mono); color: var(--muted); letter-spacing: .06em; }
+.lane-label .t { font-weight: 700; font-size: 14px; line-height: 1.25; }
+.lane-label .w { font-size: 11.5px; color: var(--muted); line-height: 1.35; margin-top: 3px; }
+.lane-label.ext .t { color: var(--text-2); }
+.stage { position: relative; flex: none; }
+.lane-band { position: absolute; left: 0; right: 0; height: var(--laneh); border-bottom: 1px solid var(--border); }
+.lane-band:nth-child(even) { background: var(--lane-alt); }
+.lane-band.ext { background-image: repeating-linear-gradient(135deg, transparent 0 9px, var(--lane-alt) 9px 10px); border-bottom: 0; }
+svg.edges { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.edge { fill: none; stroke: var(--border-strong); stroke-width: 1.4; transition: stroke .15s ease-out, opacity .15s ease-out; }
+.edge.cond { stroke-dasharray: 5 4; }
+.edge.err { stroke: var(--danger); opacity: .55; }
+.edge.off { opacity: .22; }
+.edge.on { stroke: var(--text-2); stroke-width: 1.6; opacity: 1; }
+.edge.on.err { stroke: var(--danger); opacity: 1; }
+.edge.done { stroke: var(--accent); stroke-width: 2; }
+.edge.done.err { stroke: var(--danger); }
+.edge-label { position: absolute; transform: translate(-50%, -50%); font: 600 10px/1 var(--font-mono); letter-spacing: .03em;
+  padding: 3px 5px; border-radius: var(--r-xs); background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+  white-space: nowrap; pointer-events: none; z-index: 2; transition: opacity .15s ease-out; }
+.edge-label.err { color: var(--danger); border-color: var(--danger); }
+.edge-label.off { opacity: .25; }
+
+.node { position: absolute; width: var(--nodew); height: var(--nodeh); padding: 7px 8px 6px 9px; z-index: 3;
+  background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: var(--r-sm); cursor: pointer;
+  display: flex; flex-direction: column; justify-content: space-between; text-align: left;
+  transition: opacity .15s ease-out, border-color .15s ease-out, box-shadow .15s ease-out, transform .15s ease-out; }
+.node:hover { border-color: var(--muted); transform: translateY(-1px); }
+.node .hd { display: flex; align-items: flex-start; gap: 6px; }
+.seal { flex: none; font: 600 10px/1 var(--font-mono); padding: 3px 4px; border: 1px solid var(--border-strong); border-radius: 3px; color: var(--text-2); background: var(--surface); }
+.node .t { font-weight: 600; font-size: 12px; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.node .s { font: 400 10px/1.2 var(--font-mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.node.cond { border-style: dashed; }
+.node.decision { background: var(--surface); }
+.node.decision .seal { transform: rotate(45deg); }
+.node.decision .seal span { display: inline-block; transform: rotate(-45deg); }
+.node.error { box-shadow: inset 3px 0 0 var(--danger); }
+.node.error .seal { color: var(--danger); border-color: var(--danger); }
+.node.external { background: transparent; border-style: dashed; }
+.node .warn-tag { position: absolute; right: -1px; top: -9px; font: 600 9px/1 var(--font-mono); letter-spacing: .06em;
+  color: var(--warn); background: var(--surface); border: 1px solid var(--warn); border-radius: 3px; padding: 2px 4px; }
+.node.off { opacity: .28; }
+.node.visited { border-color: var(--text-2); }
+.node.current { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent), 0 0 0 3px var(--accent-subtle); }
+.node.error.current { box-shadow: inset 3px 0 0 var(--danger), 0 0 0 3px var(--danger-bg); border-color: var(--danger); }
+.node.selected:not(.current) { border-color: var(--text); }
+.node.hl-prod { box-shadow: 0 0 0 2px var(--info); }
+.node.hl-use { box-shadow: 0 0 0 2px var(--info-bg), 0 0 0 1px var(--info); }
+.node .opcount { position: absolute; left: 8px; bottom: -9px; font: 600 9px/1 var(--font-mono); padding: 2px 4px; border-radius: 3px;
+  background: var(--surface); border: 1px solid var(--border-strong); color: var(--muted); }
+.token { fill: var(--accent); stroke: var(--surface); stroke-width: 3; }
+.token-ring { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: .5; }
+.token-tag { position: absolute; z-index: 4; transform: translate(-50%, -150%); font: 600 10px/1 var(--font-mono);
+  background: var(--accent); color: var(--accent-ink); padding: 3px 5px; border-radius: 3px; pointer-events: none; white-space: nowrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 18px; padding: 10px 32px 0; color: var(--muted); font-size: 12px; }
+.legend i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.lg-line { width: 26px; height: 0; border-top: 1.6px solid var(--text-2); }
+.lg-dash { width: 26px; height: 0; border-top: 1.6px dashed var(--text-2); }
+.lg-err { width: 26px; height: 0; border-top: 1.6px solid var(--danger); }
+.lg-done { width: 26px; height: 0; border-top: 2px solid var(--accent); }
+.lg-tag { font: 600 9px/1 var(--font-mono); color: var(--warn); border: 1px solid var(--warn); border-radius: 3px; padding: 2px 4px; font-style: normal; }
+
+/* ---------- detail chamber ---------- */
+.chamber { margin: 16px 32px 40px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+.ch-head { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.ch-head .seal { font-size: 14px; padding: 6px 8px; }
+.ch-head h2 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.2; }
+.ch-head .lane { font: 400 12px var(--font-mono); color: var(--muted); }
+.ch-head .spacer { flex: 1; }
+.ch-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.ch-col { padding: 16px 20px 20px; }
+.ch-col + .ch-col { border-left: 1px solid var(--border); }
+.h3 { font: 600 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 8px; }
+.h3:first-child { margin-top: 0; }
+.ch-col ul { margin: 0; padding-left: 18px; }
+.ch-col li { margin: 4px 0; color: var(--text-2); }
+.ch-col li b { color: var(--text); }
+.quote { margin: 0; padding: 10px 14px; border-left: 2px solid var(--border-strong); color: var(--text-2); font-style: italic; background: var(--surface-2); border-radius: 0 var(--r-xs) var(--r-xs) 0; }
+.kys { color: var(--text-2); font-size: 13px; }
+.callout { padding: 9px 12px; border-radius: var(--r-xs); font-size: 13px; }
+.callout.warn { background: var(--warn-bg); color: var(--text); border-left: 2px solid var(--warn); }
+.callout.cond { background: var(--surface-2); border-left: 2px dashed var(--text-2); }
+.forms { width: 100%; border-collapse: collapse; font-size: 13px; }
+.forms td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.forms tr:last-child td { border-bottom: 0; }
+.forms td.code { font: 600 12px var(--font-mono); white-space: nowrap; width: 1%; padding-right: 12px; }
+.st { font: 600 9.5px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; padding: 3px 5px; border-radius: 3px; border: 1px solid; white-space: nowrap; }
+.st.saha { color: var(--ok); border-color: var(--ok); }
+.st.kys { color: var(--warn); border-color: var(--warn); }
+.st.done { color: var(--ok); border-color: var(--ok); }
+.st.open { color: var(--warn); border-color: var(--warn); }
+.nums { display: flex; flex-wrap: wrap; gap: 6px; }
+.num { font: 600 12px var(--font-mono); padding: 3px 7px; border-radius: var(--r-xs); border: 1px solid var(--border-strong); }
+.num.p { border-color: var(--info); color: var(--info); }
+.empty { color: var(--muted); font-size: 13px; }
+
+/* ---------- ledgers (forms / questions / research) ---------- */
+.page { padding: 20px 32px 48px; max-width: 1240px; }
+.page h2 { font-size: 22px; margin: 0 0 4px; }
+.page .lead { color: var(--muted); margin: 0 0 16px; max-width: 760px; }
+.ledger { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; }
+.ledger th { text-align: left; font: 600 10.5px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+  padding: 10px 12px; border-bottom: 1px solid var(--border-strong); background: var(--surface-2); }
+.ledger td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.ledger tr:last-child td { border-bottom: 0; }
+.ledger tbody tr:hover td { background: var(--surface-2); }
+.ledger td.code { font: 600 12.5px var(--font-mono); white-space: nowrap; }
+.steplink { background: none; border: 1px solid var(--border-strong); border-radius: var(--r-xs); padding: 1px 6px; margin: 0 4px 4px 0; cursor: pointer; font-size: 12px; color: var(--text-2); }
+.steplink:hover { border-color: var(--accent); color: var(--text); }
+.steplink .mono { font-size: 10.5px; color: var(--muted); margin-right: 4px; }
+.qgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.qitem { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.qitem:last-child { border-bottom: 0; }
+.qitem .q { font-weight: 600; display: flex; gap: 8px; align-items: baseline; }
+.qitem .a { color: var(--text-2); margin-top: 4px; font-size: 13.5px; }
+.qitem .src { font: 400 11.5px var(--font-mono); color: var(--muted); margin-top: 4px; }
+.colhead { display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--border-strong); padding-bottom: 8px; }
+.colhead h3 { margin: 0; font-size: 16px; }
+.finding { display: grid; grid-template-columns: 170px minmax(0,1fr); gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.finding:last-child { border-bottom: 0; }
+.finding .ref { font: 600 12px var(--font-mono); color: var(--text-2); }
+.finding .ref small { display: block; font-weight: 400; color: var(--muted); margin-top: 3px; }
+.finding p { margin: 0 0 6px; color: var(--text-2); }
+.finding b { color: var(--text); }
+.sources { margin-top: 24px; font-size: 13px; }
+.sources li { margin: 3px 0; }
+
+@media (max-width: 900px) {
+  .top { flex-direction: column; align-items: flex-start; padding: 20px; }
+  .rows, .legend, .tabs { padding-left: 20px; padding-right: 20px; }
+  .diagram-wrap, .chamber { margin-left: 20px; margin-right: 20px; }
+  .ch-body, .qgrid { grid-template-columns: 1fr; }
+  .ch-col + .ch-col { border-left: 0; border-top: 1px solid var(--border); }
+  .finding { grid-template-columns: 1fr; gap: 4px; }
+  .row-label { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <h1><span class="badge-mark">MRP</span>Üretim akışı <span class="light">— iş emri merkezli</span></h1>
+    <div class="meta"><b>PMC</b> · 10. saha ziyareti · 2026-12-04 · kaynak: ham saha notu + KYS prosedürleri (PR.05/06/08/20, TL.04/69) · <b>“İş emri formu bizim her şeyimiz.”</b></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Temayı değiştir">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span id="themeLbl">Açık tema</span>
+    </button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab" role="tab" data-view="akis" aria-selected="true">Akış</button>
+  <button class="tab" role="tab" data-view="formlar" aria-selected="false">Formlar <span class="count" id="cntForms"></span></button>
+  <button class="tab" role="tab" data-view="sorular" aria-selected="false">Açık sorular <span class="count" id="cntQ"></span></button>
+  <button class="tab" role="tab" data-view="arastirma" aria-selected="false">Araştırma</button>
+</nav>
+
+<!-- ================= AKIŞ ================= -->
+<section class="view on" id="view-akis">
+  <div class="rows">
+    <div class="row">
+      <span class="row-label">Senaryo</span>
+      <button class="chip-tg" data-k="denetim" type="button">Denetimli proje</button>
+      <button class="chip-tg" data-k="stok" type="button">Malzeme stokta</button>
+      <button class="chip-tg" data-k="ozel" type="button">Özel proses (kaplama / ısıl)</button>
+      <button class="chip-tg" data-k="tesviye" type="button">Tesviye</button>
+      <button class="chip-tg" data-k="markalama" type="button">Markalama</button>
+      <button class="chip-tg" data-k="araDis" type="button">Ara dış proses</button>
+      <span class="stepper" title="Operasyon sayısı (iş emrinde 1–5)">
+        <button type="button" id="opMinus" aria-label="Operasyon azalt">−</button>
+        <span id="opVal">2</span>
+        <button type="button" id="opPlus" aria-label="Operasyon artır">+</button>
+      </span>
+      <span class="hint">operasyon</span>
+    </div>
+    <div class="row">
+      <span class="row-label">Hata yolu</span>
+      <div class="seg" id="hataSeg">
+        <button type="button" data-v="yok">Normal</button>
+        <button type="button" data-v="opRed" data-tone="err">Operasyonda red</button>
+        <button type="button" data-v="dpFark" data-tone="err">Dış proses adet farkı</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="row-label">Numaralar</span>
+      <div class="chain" id="chain"></div>
+    </div>
+    <div class="row player">
+      <span class="row-label">Oynat</span>
+      <button class="icon-btn" id="btnReset" type="button" aria-label="Başa sar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 5v14M19 5 9 12l10 7z"/></svg></button>
+      <button class="icon-btn" id="btnPrev" type="button" aria-label="Önceki adım"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button class="btn-primary" id="btnPlay" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span>Oynat</span></button>
+      <button class="icon-btn" id="btnNext" type="button" aria-label="Sonraki adım"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+      <div class="seg" id="speedSeg">
+        <button type="button" data-v="0.5">0.5×</button>
+        <button type="button" data-v="1">1×</button>
+        <button type="button" data-v="2">2×</button>
+      </div>
+      <input class="scrub" id="scrub" type="range" min="0" max="1" value="0" aria-label="Akışta konum">
+      <span class="progress" id="progress"></span>
+    </div>
+  </div>
+
+  <div class="diagram-wrap">
+    <div class="diagram-tools">
+      <button class="icon-btn" id="zoomOut" type="button" aria-label="Uzaklaş">−</button>
+      <button class="icon-btn" id="zoomFit" type="button">Sığdır</button>
+      <button class="icon-btn" id="zoomIn" type="button" aria-label="Yakınlaş">+</button>
+    </div>
+    <div class="scroller" id="scroller">
+      <div class="canvas" id="canvas">
+        <div class="lanes-col" id="lanesCol"></div>
+        <div class="stage" id="stage">
+          <svg class="edges" id="edges" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--border-strong)"/></marker>
+              <marker id="ar-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--text-2)"/></marker>
+              <marker id="ar-done" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--accent)"/></marker>
+              <marker id="ar-err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--danger)"/></marker>
+            </defs>
+            <g id="edgeLayer"></g>
+            <circle class="token-ring" id="tokenRing" r="13" cx="-50" cy="-50"/>
+            <circle class="token" id="token" r="7" cx="-50" cy="-50"/>
+          </svg>
+          <div class="token-tag" id="tokenTag" hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="legend">
+    <span><i class="lg-line"></i>akış</span>
+    <span><i class="lg-dash"></i>koşullu adım / geçiş</span>
+    <span><i class="lg-done"></i>parçanın geçtiği yol</span>
+    <span><i class="lg-err"></i>hata yolu</span>
+    <span><i class="lg-tag">TEYİT</i>varsayımla çizildi, sahada teyit edilecek</span>
+    <span>Kısayollar: <span class="mono">← →</span> adım · <span class="mono">boşluk</span> oynat · <span class="mono">Home</span> başa</span>
+  </div>
+
+  <section class="chamber" id="chamber" aria-live="polite"></section>
+</section>
+
+<!-- ================= FORMLAR ================= -->
+<section class="view" id="view-formlar">
+  <div class="page">
+    <h2>Akıştaki formlar ve belgeler</h2>
+    <p class="lead">Sahada adı geçen formlar ile KYS'de olup sahada hiç anılmayan ilgili formlar. Bir adıma tıklayınca akışta o adım açılır.</p>
+    <div class="row" style="margin-bottom:12px">
+      <div class="seg" id="formFilter">
+        <button type="button" data-v="all" aria-pressed="true">Tümü</button>
+        <button type="button" data-v="saha" aria-pressed="false">Sahada geçenler</button>
+        <button type="button" data-v="kys" aria-pressed="false">Sadece KYS'de</button>
+      </div>
+    </div>
+    <table class="ledger" id="formTable">
+      <thead><tr><th>Kod</th><th>Form / belge</th><th>Akıştaki adım(lar)</th><th>Durum</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= SORULAR ================= -->
+<section class="view" id="view-sorular">
+  <div class="page">
+    <h2>Açık sorular — durum</h2>
+    <p class="lead">Ham nottaki belirsizlikler Ali ile tek tek konuşuldu (2026-12-04 akşam). Kapananlar soldaki sütunda; varsayımla çizilip sahada teyit edilmesi gerekenler sağdaki sütunda.</p>
+    <div class="qgrid">
+      <div><div class="colhead"><h3>Kapandı</h3><span class="st done" id="cntDone"></span></div><div id="qDone"></div></div>
+      <div><div class="colhead"><h3>Sahada teyit edilecek</h3><span class="st open" id="cntOpen"></span></div><div id="qOpen"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ARAŞTIRMA ================= -->
+<section class="view" id="view-arastirma">
+  <div class="page">
+    <h2>Araştırma bulguları</h2>
+    <p class="lead">Önce PMC'nin kendi KYS dokümanları okundu (prosedür, talimat, form alanları, görev tanımları), ardından web'de genel pratik kontrol edildi. Saha anlatımı ile prosedürün ayrıştığı yerler ayrıca belirtildi.</p>
+    <div id="findings"></div>
+    <div class="sources">
+      <div class="h3">Web kaynakları</div>
+      <ul>
+        <li><a href="https://iaqg.org/oasis/login" target="_blank" rel="noopener">IAQG OASIS</a> — 9100 serisi sertifikalı tedarikçi veritabanı</li>
+        <li><a href="https://nqa.com/nl-nl/resources/blog/february-2021/why-oasis-database" target="_blank" rel="noopener">NQA — Why use the OASIS database?</a></li>
+        <li><a href="https://www.ostim.org.tr/companies/akalin-isil-islem-san-ve-tic-ltd-sti-1" target="_blank" rel="noopener">OSTİM — Akalın Isıl İşlem</a></li>
+        <li><a href="https://www.sage.tubitak.gov.tr/wp-content/uploads/sites/131/tedarikcilertalimati30032020.pdf" target="_blank" rel="noopener">TÜBİTAK SAGE — tedarikçiler talimatı</a> (kaynağında muayene, CoC kullanımı)</li>
+        <li><a href="https://www.sage.tubitak.gov.tr/wp-content/uploads/sites/131/uretim_hizmeti_icin_tedarikci_kalite_guvence_gereksinimleri-r4.docx" target="_blank" rel="noopener">TÜBİTAK SAGE — üretim hizmeti için tedarikçi kalite güvence gereksinimleri</a></li>
+        <li><a href="https://qt9software.com/glossary/material-review-board-mrb" target="_blank" rel="noopener">QT9 — Material Review Board (MRB)</a> · <a href="https://sites.google.com/view/pspiqms-001/qp-4-0-support/qp-4-4-improvement/as9100-improvement" target="_blank" rel="noopener">AS9100 8.7 özeti</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+"use strict";
+/* ================= DATA ================= */
+const LANES = [
+  { id: "plan",    name: "Planlama",              who: "Üretim planlama sorumlusu · İmalat şefi · Üretim müdürü" },
+  { id: "depo",    name: "Satın alma & Depo",     who: "Satın alma sorumlusu · Depo sorumlusu" },
+  { id: "uretim",  name: "Üretim",                who: "CNC / CAM operatörü · Tesviyeci · Markalama" },
+  { id: "kalite",  name: "Kalite",                who: "KK mühendisi / operatörü · CMM · GKK sorumlusu" },
+  { id: "dis",     name: "Dış proses & Sevkiyat", who: "Dış proses sorumlusu · Sevkiyat / paketleme" },
+  { id: "yonetim", name: "Yönetim",               who: "Kalite kontrol müdürü · Üretim müdürü" },
+  { id: "ext",     name: "Dış taraflar",          who: "Müşteri (ör. Roketsan) · Dış proses firması (ör. Akalın)", ext: true },
+];
+const LI = Object.fromEntries(LANES.map((l, i) => [l.id, i]));
+
+const CHAIN = [
+  { k: "po",    label: "Sipariş no" },
+  { k: "gkk",   label: "GKK no" },
+  { k: "ie",    label: "İş emri no" },
+  { k: "dp",    label: "Dış proses no" },
+  { k: "dpgkk", label: "DP-GKK no" },
+  { k: "cocf",  label: "Firma CoC" },
+  { k: "coc",   label: "PMC COC (L belgesi)" },
+  { k: "irs",   label: "İrsaliye no" },
+];
+const SAMPLE = { po: "P00111", gkk: "GKK-26-0142", ie: "P00111-01", dp: "DP-26-0058", dpgkk: "DPGKK-26-0031", cocf: "AKL-4471", coc: "COC-26-0120", irs: "IRS-0009871" };
+
+/* forms: [code, name, status]  status: saha = sahada geçti, kys = KYS'de var, sahada geçmedi */
+const STEPS = [
+  { id: "s01", seal: "01", c: 0, l: "plan", t: "Proje / sipariş alındı", s: "Sipariş takip",
+    who: "Satış · Üretim planlama",
+    desc: ["Müşteri siparişi (PO) gelir, Sipariş Takip Formu'na işlenir.",
+           "Malzeme belirlenir: ne alınacak, alüminyum mu çelik mi (stok kontrolü).",
+           "<b>Denetimli mi denetimsiz mi</b> bu aşamada bellidir; bilgi projeden iş emrine taşınır."],
+    forms: [["PRFR.07.01", "Teklif Formu", "kys"], ["—", "Sipariş Takip Formu", "kys"]],
+    prod: ["po"], warn: "İş Emri Formu'nda denetimli / denetimsiz alanı yok; forma eklenecek.",
+    quote: "proje aldım; önce malzeme ne alacağıma ne satacağıma bakarım, alüminyum mu çelik mi alacağım ona bakarım (stok)",
+    kys: "PR.08.01 Üretim Planlama: müşteri siparişi alındıktan sonra Sipariş Takip Formu'na işlenir, planlanır ve İş Emri Formu açılır." },
+  { id: "s02", seal: "02", c: 1, l: "depo", t: "Dış işlem teklifi", s: "TTF · PRFR.05.23",
+    cond: "Özel proses (kaplama / ısıl işlem) varsa", who: "Satın alma / planlama",
+    desc: ["Kaplama ve ısıl işlem için fiyat teklifi alınır.",
+           "Isıl işlem: gideceği yer belli, fiyat sabit, <b>kilo üzerinden</b>.",
+           "Kaplama: <b>fiyat + termin</b>; uygun fiyatlı ve termini kısa firmaya gider.",
+           "KYS'den teklif formu doldurulup firmaya gönderilir. Aynı akış proje teklifinde de geçerli."],
+    forms: [["PRFR.05.23", "Teklif Talep Formu (notta “TTF3”)", "saha"], ["PRFR.05.24", "Teklif Toplama Formu", "kys"]],
+    quote: "kaplama ısıl işlem için fiyat teklifi alırım… KYS'den döküman alır doldururum, TTF3 dür mesela, formu alır teklife gönderirim",
+    kys: "PR.20.01 Dış Kaynaklı Süreçlerin Kontrolü: dış prosesler satın alma prosedürüne göre onaylı tedarikçiden alınır." },
+  { id: "s03", seal: "03", c: 2, l: "plan", t: "Ham malzeme tanımı", s: "çap · boy · cins",
+    who: "Üretim planlama",
+    desc: ["Ham malzeme, çap ve boy belirlenir. Örnek: <span class='mono'>Ø100</span> alüminyum."],
+    forms: [], quote: "ham malzeme belirlendi, çap ve boy belirlendi… çap 100 alüminyum" },
+  { id: "d01", seal: "K1", c: 3, l: "depo", t: "Stokta var mı?", s: "yok ↓ satın alma", kind: "decision",
+    who: "Depo · Satın alma",
+    desc: ["<b>Yok</b> → satın alma → girdi kalite kontrol → depo.",
+           "<b>Var</b> → satın alma ve GKK atlanır; iş emrine stoktaki partinin GKK no'su yazılır."],
+    forms: [], warn: "Sahada anlatılmadı; PR.05.01'e göre varsayıldı.",
+    kys: "PR.05.01: GKK'dan geçen malzeme depo alanına yerleştirilir ve Stok Takip Listesi'ne (ERP) düşer." },
+  { id: "s04", seal: "04", c: 4, l: "depo", t: "Satın alma", s: "satın alma no",
+    cond: "Stokta yoksa", who: "Satın alma sorumlusu",
+    desc: ["Malzeme talebi tedarikçilere iletilir, teklifler toplanır, onaylı tedarikçiden sipariş verilir.",
+           "<b>Satın alma no</b> girdi kontrol formuna yazılacak.",
+           "Tedarikçiden analiz / test sertifikası ve COC istenir (sahte parça önlemi)."],
+    forms: [["PRFR.05.02", "Malzeme İstek Formu", "kys"], ["PRLS.05.01", "Onaylı Tedarikçi Listesi", "kys"]],
+    warn: "Satın alma adımı sahada anlatılmadı.",
+    kys: "PR.05.01 Satın Alma Prosedürü; TL.11 Sahte Parça Talimatı." },
+  { id: "s06", seal: "05", c: 5, l: "kalite", t: "Girdi kalite kontrol", s: "TLFR.04.01 · GKK",
+    cond: "Stokta yoksa", who: "GKK sorumlusu",
+    desc: ["Malzeme gelince KYS'den <b>Girdi Kontrol Formu</b> doldurulur; burada <b>GKK no</b> oluşur.",
+           "Formda: malzeme cinsi, satın alma no, tedarikçi, irsaliye no, malzeme sertifika no, ölçüler, <b>ölçüm aleti kodu + kalibrasyon no</b>.",
+           "Malzemeye <b>GKK etiketi</b> yapıştırılır. Kural: formda ne varsa etikette de olmalı.",
+           "Formda teknik resim no yok."],
+    forms: [["TLFR.04.01", "Girdi Kontrol Formu (notta “TLRF”)", "saha"], ["TLFR.04.02", "GKK Etiketi", "saha"], ["—", "Kalibrasyon Takip Formu (ölçüm aleti)", "saha"]],
+    prod: ["gkk"],
+    quote: "giriş kalite kontrol işlemi yapılır, KYS'den döküman alınır… GKK kontrol etiketi kullanıldı. Dip not: girdi kalite kontrol formunda ne varsa GKK etiketinde de olmalı. Teknik resim no yok formun içinde.",
+    kys: "TL.04 Girdi Kontrol Talimatı: AQL numune tablosu (TS ISO 2859-1), tolerans ISO 2768 c. Uygunsuz malzeme uygunsuz ürün alanına alınır, tedarikçiye iade bekler." },
+  { id: "s07", seal: "06", c: 6, l: "depo", t: "Depoya giriş", s: "stok takip (ERP)",
+    cond: "Stokta yoksa", who: "Depo sorumlusu",
+    desc: ["GKK'dan geçen malzeme uygun alana yerleştirilir, stok listesine düşer."],
+    forms: [["TL.06.01", "Depolama Talimatı", "kys"]],
+    kys: "PR.05.01: uygun olan ürünler depo alanına yerleştirilir ve Stok Takip Listesi'ne düşer." },
+  { id: "s08", seal: "07", c: 7, l: "plan", t: "İş emri açılır", s: "PRFR.08.01",
+    who: "Üretim müdürü / yetkili planlamacı · İmalat şefi",
+    desc: ["GKK “OK” denince iş emri basılır. Formun başına <b>GKK no</b> yazılır → iş emri ↔ GKK bağlanır.",
+           "<b>Özel proses alanı</b>: kaplama / ısıl işlem nereye gidecekse burada.",
+           "Operasyonlar (Op 1–5 + tesviye), makine kodu, CAM no, tahmini ve <b>planlanan üretim süresi</b> yazılır; tezgahtaki operatöre hedef olur.",
+           "Planlama ayrıca <b>Proses Kontrol Planı</b> ve <b>Kritik Kontrol Noktası</b> hazırlayıp kaliteye verir.",
+           "Formun 7 bölümü: Sipariş · Depo · Teknik doküman · İmalat planı · Kalite kontrol planı · Özel proses planı · Son kontrol/sevkiyat."],
+    forms: [["PRFR.08.01", "İş Emri Formu", "saha"], ["PRPL.08.01", "Proses Kontrol Planı", "saha"], ["PRFR.08.04", "Kritik Kontrol Noktası", "kys"], ["PRFR.08.10", "Alt İş Emri", "kys"]],
+    prod: ["ie"], use: ["gkk", "po"],
+    quote: "iş emri formunda GKK no var… böylece iş emri formu ile GKK birbirine bağlanmış oldu",
+    kys: "TL.69: Work Order No firma içi, tek kullanımlık ve siparişe özel. Karar: 1 GKK partisi → N iş emri (formda tek GKK NO alanı)." },
+  { id: "s09", seal: "08", c: 8, l: "depo", t: "Depodan tezgaha", s: "GKK etiketi ile",
+    who: "Operatör · Depo sorumlusu",
+    desc: ["Operatör iş emrini alır: “10 numaralı GKK etiketli malı alacağım.”",
+           "Depocu GKK etiketindeki numarayla malı bulur, <b>tabletten stoktan düşer</b>, “tezgaha verildi” diye işaretler."],
+    forms: [["PRFR.08.05", "Malzeme Teslim Tutanağı", "kys"]], use: ["gkk", "ie"],
+    quote: "depocu da GKK etiketinde bağladığımız numara ile gidip bu malı aldı, tablet ile stoktan düştü, tezgaha verdim diye işaretledi" },
+  { id: "s10", seal: "09", c: 9, l: "uretim", t: "Teknik doküman kontrolü", s: "resim · model · CAM",
+    who: "CAM operatörü · Üretim",
+    desc: ["İş emrinin 3. bölümü: teknik resim, katı model, CAD-CAM kontrol edilir.",
+           "Fabrika içi (iç proses) zincirin başı; iç proses = teknik doküman + imalat + kalite planı."],
+    forms: [["PRFR.08.01", "İş Emri §3 Teknik Doküman Kontrolü", "saha"], ["TL.52", "CAM Oluşturma ve İş Talimatı", "kys"]] },
+  { id: "s11a", seal: "10", c: 10, l: "uretim", t: "Operasyon ayarı", s: "makine · CAM no", loop: true,
+    who: "CNC operatörü",
+    desc: ["Op n başlar (ör. freze / torna). Operasyon ve makine bilgisi iş emrinde dolu gelir.",
+           "Ayar öncesi takım, sıfır noktası ve program kontrolleri yapılır."],
+    forms: [["PRFR.08.08", "Operatör Kontrol Formu", "kys"]],
+    quote: "parçalar tezgahta başladı, frezede başladı, operasyon 1'e başladı; iş emri formu içinde operasyon 1 makina bilgisi torna mesela çoktan doldurulmuş oluyor" },
+  { id: "s11b", seal: "11", c: 11, l: "kalite", t: "İlk parça onayı", s: "FAİ · ayar onayı", loop: true,
+    who: "Kalite kontrol (CMM)",
+    desc: ["Kalite, her operasyonun <b>ayarından sonra</b> ilk parçayı onaylar; seri imalata geçiş buna bağlı.",
+           "CMM program / rev no kaydedilir."],
+    forms: [["PRFR.08.01", "İş Emri §5 Kalite Kontrol Planı", "saha"], ["TL.10", "FAI Talimatı (AS9102)", "kys"]],
+    warn: "Ham notta operasyonlardan sonra anlatıldı; formdaki “n. OPERASYON AYAR” sütunlarına göre her operasyonun içine yerleştirildi.",
+    quote: "seri imalatta ilk işten ikinci işe geçip doğru ürünü masasına koyması için kalite kontrolün onay vermesi lazım",
+    kys: "İş Emri Formu A1 revizyonu: “İlk ürün denetimi eklendi”. GRT.02 / GRT.04: ilk ürün onayı üretim müdürü ve planlama sorumlusunun görevlerinde de geçiyor." },
+  { id: "s11c", seal: "12", c: 12, l: "uretim", t: "Üretim + operasyon kaydı", s: "süre · adet · hurda", loop: true,
+    who: "CNC operatörü",
+    desc: ["Operatör doldurur: başlama, <b>ayar süresi</b>, parça başı süre, bitiş, <b>kayıp süre</b>, yapılan / <b>bozuk adet</b> + açıklama.",
+           "Müdür buradan sorar: “Ayar neden bu kadar uzun sürdü?”",
+           "Kaşe yerine personel no / tablet imzası; alanlar müşteri bazlı editlenebilir olmalı.",
+           "Uygunsuzluk olursa operasyon satırına <b>uygunsuzluk no / adet</b> yazılır."],
+    forms: [["PRFR.08.01", "İş Emri §4 İmalat Planı", "saha"]], use: ["ie"],
+    quote: "tezgahtaki adam başlama tarihinden başlar doldurmaya… ayar süresi niye bu kadar uzun sürdü… yapılan adet, 3 tane bozdu falan açıklama yaz" },
+  { id: "s11d", seal: "13", c: 13, l: "uretim", t: "Proses içi ara ölçüm", s: "PRFR.08.03", loop: true,
+    who: "Operatör + kalite",
+    desc: ["Operatör operasyon sırasında ara ölçüm yapar; <b>her parça</b> ölçülüp onaylanır (mühür / kaşe sütunu).",
+           "Form operatörün ve kalitenin ölçtüğü değeri yan yana gösterebilmeli.",
+           "Her operasyon kendi ara ölçümünü doldurur.",
+           "Ölçü aleti kodu → kalibrasyon kaydına bağlanır."],
+    forms: [["PRFR.08.03", "Kalite Kontrol Ölçüm Formu (manuel ölçüm)", "saha"], ["—", "Kalibrasyon Takip Formu", "saha"]],
+    warn: "Sahadaki adı “Proses İçi Ara Ölçüm Formu”; KYS'deki karşılığı büyük ihtimalle PRFR.08.03 (kumpas / mikrometre = manuel ölçüm).",
+    quote: "bir sütunda mühür kaşe onay eklenmeli, her parçada ölçüp onay vermeli… kalite ne ölçtü ben ne ölçtüm gibi",
+    kys: "PR.08.01 Proses Kontrol: her operasyon için PKP üzerinden, Kalite Kontrol Ölçüm Formu ile taşınabilir ölçü aletleriyle kritik ölçüler kontrol edilir." },
+  { id: "s11x", seal: "AD", c: 12, l: "dis", t: "Ara dış proses", s: "PRFR.08.02",
+    cond: "Gerekirse, operasyonlar arasında", who: "Dış proses sorumlusu",
+    desc: ["Isıl işlem, ön markalama, MT / UT / PT / RT gibi işlemler üretim arasında da dışarı gidebilir.",
+           "Sahada dış proses yalnızca sonda anlatıldı; bu dal KYS prosedüründen."],
+    forms: [["PRFR.08.02", "Dış Proses Formu", "kys"]],
+    warn: "Sahada geçmedi; PR.08.01'deki “Ara Dış Proses” bölümünden eklendi.",
+    kys: "PR.08.01 Ara Dış Proses; PRPL.08.01 Proses Kontrol Planı adımlarında da “Ara Dış Proses” var." },
+  { id: "s12", seal: "14", c: 14, l: "kalite", t: "Kalite toplu onay", s: "operasyon ölçümleri",
+    who: "Kalite kontrol",
+    desc: ["Operasyonlar bitince doküman kaliteye gider.",
+           "<b>Her operasyon birimi kendi ölçümlerini ayrı ayrı onaylatır.</b> Yetki akışı form sürecinde zaten var.",
+           "Ardından iş emri formuna dönülür."],
+    forms: [["PRFR.08.03", "Kalite Kontrol Ölçüm Formu", "saha"]],
+    quote: "tüm işi bittikten sonra döküman kalite kontrole gider kalite onaylar, her operasyon birimi kendi ölçülerini ayrı ayrı onaylatır" },
+  { id: "s13", seal: "15", c: 15, l: "uretim", t: "Tesviye", s: "TL.43",
+    cond: "Varsa", who: "Tesviyeci",
+    desc: ["Parça tesviyeciye gider, tesviye yapılır, onay kaşeleri vurulur (teknik doküman kontrolünde kolonları var).",
+           "Doküman kaliteye geri gelir."],
+    forms: [["PRFR.08.01", "İş Emri §4 (TESVİYE satırı)", "saha"], ["TL.43", "Tesviye Talimatı", "kys"]],
+    quote: "tesviyesi var ise tesviyeciye gider, tesviye yapılır, onay kaşeleri vuruldu… tesviye bitti kalite kontrole geri geldi döküman" },
+  { id: "s14", seal: "16", c: 16, l: "uretim", t: "Markalama", s: "TL.71 metal etiket",
+    cond: "Varsa (özel prosese gidecekse)", who: "Markalama personeli → kaliteci",
+    desc: ["Dışarı gidecekse markalama var mı diye bakılır (ör. parça no yazılacak).",
+           "Metal etikete parça no, iş emri no, miktar, seri no markalanır.",
+           "Kaliteci kontrol edip parça notlarını kapatır."],
+    forms: [["PRFR.08.01", "İş Emri §6 Özel Proses Planı", "saha"], ["TL.71", "Metal Etiketleme Gereksinimleri", "kys"]], use: ["ie"],
+    quote: "kaplaması varsa dışarıya gidecek, o zaman markalaması var mı diye bakıyor… markalama personeli markalıyor, sonra kaliteci kontrol edip parça notlarını kontrol edip bitiriyor" },
+  { id: "g1", seal: "D1", c: 17, l: "ext", t: "Müşteri denetimi 1", s: "iç proses sonu", kind: "external",
+    cond: "Denetimli projede", who: "Müşteri denetçisi · dış proses sorumlusu eşlik eder",
+    desc: ["İç proses (teknik doküman + imalat + kalite planı) bitince, <b>dışarı göndermeden önce</b> müşteri denetimi istenebilir (ör. Roketsan).",
+           "GRT.27: müşteri ve 3. taraf denetimlerini <b>dış proses sorumlusu</b> yürütür."],
+    forms: [],
+    quote: "iç proses bitince dışa gitmeden denetim isteyebiliyoruz müşteriden, örneğin Roketsan'dan denetim istiyoruz" },
+  { id: "s15", seal: "17", c: 18, l: "dis", t: "Dış proses gönderimi", s: "PRFR.08.02 · DP no",
+    cond: "Özel proses varsa", who: "Dış proses sorumlusu · paketlemeci",
+    desc: ["İş dış proses sorumlusuna gider; paketlemeci paketler.",
+           "<b>Dış Proses Formu</b> doldurulur: firma, proses tanımı, proses sırası, teslimat şartnamesi.",
+           "<b>İş emri no ↔ dış proses no</b> bağlanır. Numara Dış Proses Takip Formu'nda 1'er artar.",
+           "İş emri bu aşamada hâlâ açık."],
+    forms: [["PRFR.08.02", "Dış Proses Formu", "saha"], ["PRFR.07.23", "Dış Proses Takip Formu (DP no defteri)", "kys"]],
+    prod: ["dp"], use: ["ie"],
+    warn: "İstek: Dış Proses Formu'nda “Dış Proses No” alanı yok; eklenecek (notta “dış proses no f satırı”).",
+    quote: "dış process sorumlusuna gider, paketlemeciye gider… iş emri no ile dış process no bağlanır, nereye gidecek, inner tool'a gidecek diyelim" },
+  { id: "s16", seal: "18", c: 19, l: "ext", t: "Dış proses firması", s: "kaplama / ısıl işlem", kind: "external",
+    cond: "Özel proses varsa", who: "Onaylı tedarikçi (ör. Akalın Isıl İşlem)",
+    desc: ["Firma işlemi yapar. Örnekteki “inner tool” da bir dış işlem / firma olarak düşünüldü.",
+           "Firma <b>CoC</b> numarasını e-posta ile bildirir ve kendi <b>ısıl işlem formunu</b> vermek zorundadır.",
+           "Teslimat şartnamesi: proses sırasına uyulmaması, çizik / darbe, eksik adet koşulsuz red sebebi."],
+    forms: [], prod: ["cocf"],
+    warn: "“Inner tool” ne olduğu belirsiz; web'de bu adla kaplama / ısıl işlem firması bulunamadı." },
+  { id: "s17", seal: "19", c: 20, l: "kalite", t: "Dış proses GKK", s: "PRFR.08.11",
+    cond: "Özel proses varsa", who: "GKK personeli",
+    desc: ["Dönüşte Dış Proses GKK Formu doldurulur, <b>DP-GKK no</b> verilir.",
+           "Teslim edilen / teslim alınan adet, irsaliye, <b>CoC no</b>, seri nolar, yapılan işlem; görsel, adet, sertifika kontrolü.",
+           "Firmanın ısıl işlem formu bu forma bağlanır.",
+           "Kaplama öncesi / sonrası ölçü: Dış Proses Ölçüm Raporu. Parçaya DP-GKK etiketi."],
+    forms: [["PRFR.08.11", "Dış Proses GKK Formu", "saha"], ["PRFR.08.09", "Dış Proses Ölçüm Raporu", "kys"], ["TLFR.05.10", "Dış Proses GKK Etiketi", "kys"]],
+    prod: ["dpgkk"], use: ["dp", "cocf", "ie"],
+    quote: "dış process GKK numarası veriyoruz, kaç adet vermişsin kaç adet alıyorsun, CoC no… gönderdiğimiz firma örneğin Akalın kendi ısıl işlem formunu bize vermek zorunda",
+    kys: "PR.20.01: ısıl işlemde sertlik kontrolü tedarikçi COC'sine göre; kaplamada akıntı, ton farkı, maskeleme, kalınlık kontrol edilir." },
+  { id: "e3", seal: "H2", c: 21, l: "yonetim", t: "DP kabul kararı", s: "adet farkı / hata", kind: "error",
+    cond: "Adet farkı veya hata çıkarsa", who: "Kalite · dış proses sorumlusu",
+    desc: ["PRFR.08.11 kararları: <b>Şartlı kabul · Onarım için iade · İade · Sağlam parçalar kabul</b>.",
+           "Formdaki red nedenleri: teknik resim uygunsuzluğu, ambalaj hatası, <b>gönderilen / alınan adet farkı</b>, eksik sertifika, sahte parça şüphesi.",
+           "Diyagramdaki senaryo: onarım için iade → firmaya geri → yeniden DP-GKK."],
+    forms: [["PRFR.08.11", "Dış Proses GKK Formu (karar bölümü)", "saha"], ["PRFR.06.01", "Uygun Olmayan Ürün Formu", "saha"]],
+    warn: "Sahada anlatılmadı; uygunsuzluk yolu varsayıldı." },
+  { id: "s18", seal: "20", c: 22, l: "kalite", t: "Son kontrol + COC", s: "%100 · CMM · COC",
+    who: "Kalite kontrol operatörü / mühendisi",
+    desc: ["Dış prosesten gelen malzeme CMM odasında <b>%100</b> ölçülür, CMM raporu alınır.",
+           "Kontrol / kabul adedi iş emrinin 7. bölümüne yazılır.",
+           "Doküman kontrolü sonrası <b>COC (Uygunluk Belgesi, “L belgesi”)</b> hazırlanır: ölçüm CMM / MANUEL, iş emri no, FAI no, sertifika no."],
+    forms: [["PRFR.08.01", "İş Emri §7 Son Kontrol", "saha"], ["PRFR.08.16", "COC Sertifikası", "saha"], ["PRFR.08.24", "COC Uygunluk Sertifikası (İngilizce)", "saha"], ["PRFR.08.18", "Son Kontrol ve Deney Rapor Formu", "kys"]],
+    prod: ["coc"], use: ["ie", "dpgkk"],
+    warn: "“L belgesi = COC” eşlemesi varsayım; teyit edilecek.",
+    quote: "parça kaliteye geri geldi… denetimsizse son kontrolüne geri veriyor, paketlemeye verip gönderiyor, son ölçü kontrol yapıp sevkiyata veriyor",
+    kys: "PR.08.01 Son Kontrol; TL.69 COC Hazırlama Talimatı (COC no tek kullanımlık)." },
+  { id: "g2", seal: "D2", c: 23, l: "ext", t: "Müşteri denetimi 2", s: "KM · son kontrol", kind: "external",
+    cond: "Denetimli projede", who: "Müşteri denetçisi",
+    desc: ["Denetimli işte parça <b>KM bekleme alanına</b> konur; müşteri denetçisi çağrılır, denetimden geçilir.",
+           "KM = büyük ihtimalle <b>kaynağında muayene</b> (TÜBİTAK SAGE tedarikçi dokümanlarındaki kullanım)."],
+    forms: [], warn: "KM kısaltması teyit edilecek.",
+    quote: "eğer denetim varsa bu parçaya, Roketsan'sa mesela, denetim çağırıyorsun ve denetimden geçiyorsun",
+    kys: "PR.08.01: “Denetim var ise KM bekleme alanına, yok ise Sevkiyat Bekleme Alanına yerleştirilir.”" },
+  { id: "s19", seal: "21", c: 24, l: "yonetim", t: "Onay damgası · iş kapanır", s: "kalite / üretim md.",
+    who: "Kalite müdürü veya üretim müdürü (firmaya göre)",
+    desc: ["Onay damgası basılır → <b>iş kapanır</b>.", "Damga sevkiyattan <b>önce</b> basılır."],
+    forms: [["PRFR.08.01", "İş Emri Formu (onay)", "saha"]], use: ["ie"],
+    quote: "en sonda da kalite müdürü ya da üretim müdürü, firmaya göre değişir, bu onay damgasını basar ve iş kapanır" },
+  { id: "s20", seal: "22", c: 25, l: "dis", t: "Paketleme + sevkiyat", s: "irsaliye · COC",
+    who: "Sevkiyat sorumlusu",
+    desc: ["Paketleme, sevk etiketi, son kontrol listesi.",
+           "<b>Müşteri sevkiyat onayıyla</b> irsaliye + COC ile sevk edilir.",
+           "İrsaliye no iş emrinin 7. bölümüne yazılır."],
+    forms: [["TL.27", "Paketleme ve Sevkiyat Talimatı", "kys"], ["TLFR.05.11", "Güvenli Sevkiyat Etiketi", "kys"]],
+    prod: ["irs"], use: ["ie", "coc"],
+    kys: "PR.08.01: Müşteri sevkiyat onayıyla irsaliye ile birlikte sevki gerçekleşir." },
+  { id: "e1", seal: "H1", c: 13, l: "yonetim", t: "Uygunsuzluk + DÖF", s: "PRFR.06.01", kind: "error",
+    cond: "Hata bulunursa", who: "Kalite · Kalite müdürü",
+    desc: ["Ör. Op 1-2-3 geçti, <b>Op 1'in hatası Op 3'te</b> görüldü → uygunsuzluk formu.",
+           "Sahada anlatılan: iş geriye dönük <b>red</b>, <b>her şey hurda</b>, personel hakkında işlem, <b>DÖF</b>.",
+           "Prosedür farkı: PR.06.01 dört karar tanır (tamir / yeniden işleme, müşteri onayıyla kullanım, hurda, dış kaynaklı yeniden işleme); kalite müdürü onaylar. DÖF prosedüre göre tekrarlayan / kritik uygunsuzlukta açılır."],
+    forms: [["PRFR.06.01", "Uygun Olmayan Ürün Formu", "saha"], ["PRFR.06.03", "Uygun Olmayan Ürün Etiketi (kırmızı)", "kys"], ["PRFR.10.09", "Düzeltici ve Önleyici Faaliyet Formu (DÖF)", "saha"]],
+    use: ["ie"], warn: "Saha pratiği (“her şey çöp”) ile PR.06.01'deki karar seçenekleri farklı; sorulacak.",
+    quote: "operasyon 1 2 3 geçti, 3'ten geri dönüyor, 1'in hatasını 3'te görüyoruz; uygunsuzluk dolduruluyor ve geriye dönük tamamen red yiyip personel hakkında işlem yapılıyor" },
+  { id: "e2", seal: "H1b", c: 10, l: "yonetim", t: "Hurda + yeni iş emri", s: "baştan", kind: "error",
+    cond: "Red sonrası", who: "Kalite müdürü · Planlama",
+    desc: ["Reddedilen parti hurdaya ayrılır (fiziksel olarak kullanılamaz hale getirilir).",
+           "Sipariş <b>yeni iş emriyle baştan</b> karşılanır."],
+    forms: [["PRFR.07.07", "Hurda Malzeme Tutanağı", "kys"]],
+    warn: "Ali'nin tahmini; sahada araştırılacak." },
+];
+const S = Object.fromEntries(STEPS.map(s => [s.id, s]));
+
+const EDGE_LABELS = {
+  "d01>s08": "stokta var", "s11d>s11a": "sonraki operasyon",
+  "s11d>s11x": "ara dış proses", "s11x>s11a": "dönüş", "s11x>s12": "dönüş", "s11d>e1": "hata",
+  "e1>e2": "red", "e2>s08": "yeni iş emri", "s17>e3": "adet farkı", "e3>s16": "onarım için iade",
+  "s18>g2": "denetimli", "s18>s19": "denetimsiz", "s14>g1": "denetimli", "s13>g1": "denetimli", "s12>g1": "denetimli",
+};
+
+const QUESTIONS = [
+  { st: "done", q: "“İş emri no yazmayacak ya da iş emrini / ilk dükkana / proje aldım”", a: "Anlamsız; “dükkana ilk projeyi aldım” diye anlatıma başlanmış. Akışa etkisi yok.", src: "Ali, 2026-12-04" },
+  { st: "done", q: "P00111 — 10 satır / 5 satır açılması, “Projeler” menü adı", a: "Mevcut MRP ekranı için iyileştirme isteği, akış konusu değil. pmc-version sabitlendikten sonra ele alınacak.", src: "Ali, 2026-12-04" },
+  { st: "done", q: "Form kodu “TLRF”", a: "TLFR.04.01 Girdi Kontrol Formu (KYS kısaltması GKK). GKK etiketi TLFR.04.02.", src: "KYS manifest" },
+  { st: "done", q: "Form kodu “TTF3”", a: "Büyük ihtimalle Teklif Talep Formu (PRFR.05.23). Teklif tarafında PRFR.05.24 Teklif Toplama ve PRFR.07.01 Teklif Formu da var.", src: "KYS form listesi" },
+  { st: "done", q: "“Dış proses no f satırı ekleyelim”", a: "KYS Dış Proses Formu'nda (PRFR.08.02) Dış Proses No alanı yok. İstek, forma bu satırın eklenmesi. Numara bugün Dış Proses Takip Formu'nda (PRFR.07.23) veriliyor.", src: "PRFR.08.02 alanları" },
+  { st: "done", q: "GKK ↔ iş emri ilişkisi", a: "1 GKK → N iş emri. İş emri formunda tek GKK NO alanı var; bir parti birden çok iş emrini besler. Parti yetmezse ikinci GKK satırı istisna.", src: "Karar, İş Emri Formu §2" },
+  { st: "done", q: "Isıl işlem akışta nerede?", a: "İş emrindeki Özel Proses alanında (formdaki başlık “Yüzey İşlem” olsa da).", src: "Ali, 2026-12-04" },
+  { st: "done", q: "Kalite onayı ve ilk parça onayı ne zaman?", a: "Toplu onay operasyonlar bitince; her operasyon kendi ölçümünü ayrı onaylatır. İlk parça (FAİ) her operasyonun ayarından sonra.", src: "Ham not + İş Emri Formu §5" },
+  { st: "done", q: "Denetimli / denetimsiz bilgisi ve denetim noktaları", a: "Projeden gelir, proje alınırken bilinir; iş emri formuna eklenecek. İki denetim olabilir: iç proses sonunda (dışarı göndermeden önce) ve dış proses dönüşü son kontrolde.", src: "Ali, 2026-12-04" },
+  { st: "done", q: "Kapanış damgası sevkiyattan önce mi sonra mı?", a: "Önce.", src: "Ali, 2026-12-04 · PR.08.01" },
+  { st: "done", q: "Red durumunda ne oluyor?", a: "İş reddedilir, her şey hurda, uygunsuzluk + DÖF, personel hakkında işlem.", src: "Ali, 2026-12-04" },
+  { st: "open", q: "Red sonrası sipariş nasıl karşılanıyor?", a: "Varsayım: yeni iş emriyle baştan. Ali'nin tahmini; sahada sorulacak.", src: "e2 adımı" },
+  { st: "open", q: "Saha pratiği “her şey çöp” ile PR.06.01 farkı", a: "Prosedür dört karar seçeneği tanıyor (tamir / yeniden işleme, müşteri onayıyla kullanım, hurda, dış kaynaklı yeniden işleme). DÖF prosedüre göre yalnızca tekrarlayan / kritik uygunsuzlukta. Pratikte hangisi?", src: "PR.06.01" },
+  { st: "open", q: "Stokta malzeme varsa akış", a: "Varsayım (PR.05.01): satın alma + GKK atlanır, iş emrine mevcut partinin GKK no'su yazılır.", src: "K1 kararı" },
+  { st: "open", q: "Dış proses adet farkı", a: "Varsayım: uygunsuzluk yolu. PRFR.08.11 zaten adet farkını red / şartlı kabul nedeni sayıyor; kararlar şartlı kabul, onarım için iade, iade, sağlam parçalar kabul.", src: "PRFR.08.11" },
+  { st: "open", q: "“Inner tool” nedir?", a: "Dış işlem (kaplama / ısıl işlem gibi) örneği olarak çizildi. Web'de bu adla firma bulunamadı.", src: "Web araması" },
+  { st: "open", q: "Ara dış proses sahada var mı?", a: "PR.08.01 operasyonlar arasında dışarı gitmeyi tanımlıyor (ısıl işlem, ön markalama, NDT). Sahada yalnızca sondaki dış proses anlatıldı.", src: "PR.08.01" },
+  { st: "open", q: "L belgesi, manuel ölçüm, kalibrasyon belgelerinin yeri", a: "L belgesi = COC (PRFR.08.16 / 08.24); manuel ölçüm = PRFR.08.03 ve COC'deki “ÖLÇÜM: MANUEL”; kalibrasyon = ölçüm aleti kodu / kalibrasyon no ile ölçüm adımlarına bağlı. Ali kabul etti, yine de sorulmalı.", src: "TL.69, PRFR.08.16, TLFR.04.01" },
+  { st: "open", q: "Sahada geçmeyen KYS dış proses formları", a: "Dış Proses Takip Formu (PRFR.07.23), Dış Proses Ölçüm Raporu (PRFR.08.09), Dış Proses GKK Etiketi (TLFR.05.10) mantıklı yerlere kondu; kullanılıyor mu?", src: "KYS form listesi" },
+  { st: "open", q: "Kulvarlar (roller)", a: "GRT görev tanımlarına göre 6 iç grup + dış taraflar. Kişi birleşmeleri sahada teyit edilecek (ör. GKK sorumlusu = kaliteci mi?).", src: "GRT.02–34" },
+  { st: "open", q: "KM kısaltması", a: "PR.08.01'de “KM bekleme alanı / KM denetimi”. Büyük ihtimalle kaynağında muayene.", src: "PR.08.01, TÜBİTAK SAGE" },
+  { st: "open", q: "Ham notun son satırı “Şimdi sahadaki adam…”", a: "Yarım kalmış; devamı hatırlanmıyor.", src: "Ham not" },
+];
+
+const FINDINGS = [
+  { ref: "PR.08.01", sub: "Üretim ve Proses Kontrol", body: ["Sipariş → Sipariş Takip Formu → <b>İş Emri</b>. Planlama ayrıca <b>Proses Kontrol Planı + Kritik Kontrol Noktası</b> hazırlayıp kaliteye verir.",
+      "<b>“Ara Dış Proses”</b> tanımlı: ısıl işlem, ön markalama, manyetik parçacık, ultrasonik, sıvı penetrant, radyografik muayene üretim arasında da dışarı gidebilir. Sahada dış proses yalnızca sonda anlatıldı; diyagramda yan dal olarak çizildi.",
+      "Son kontrol: dış prosesten gelen malzeme CMM odasında %100 ölçülür → denetim varsa <b>KM bekleme alanı</b>, yoksa sevkiyat bekleme → doküman kontrolü → <b>COC</b> → KM denetimi → <b>müşteri sevkiyat onayı</b> → irsaliye ile sevk."] },
+  { ref: "PRFR.08.01", sub: "İş Emri Formu (7 bölüm)", body: ["Sipariş bilgileri · Depo (<b>tek GKK NO alanı</b>) · Teknik doküman kontrolü · İmalat planı (5 operasyon + tesviye; uygunsuzluk no / adet sütunu) · Kalite kontrol planı (<b>her operasyonun ayar onayı + FAİ</b>) · Özel proses planı (markalama + yüzey işlem) · Son kontrol / paketleme / sevkiyat.",
+      "Formda <b>denetimli / denetimsiz alanı yok</b>; ısıl işlem için ayrı satır yok."] },
+  { ref: "PRPL.08.01", sub: "Proses Kontrol Planı", body: ["Adım sırası: Hammadde girişi → Ara dış proses → Ara kontrol (her parça, operatör / KK) → İlk parça kontrol → Dış proses → Son kontrol → Paketleme."] },
+  { ref: "PR.06.01", sub: "Uygun Olmayan Ürün", body: ["Kırmızı etiket + karantina; karar seçenekleri <b>tamir / yeniden işleme, müşteri onayıyla kullanım, hurda, dış kaynaklı yeniden işleme</b>; kalite müdürü onayı.",
+      "DÖF yalnızca <b>tekrarlayan veya kritik</b> uygunsuzlukta; balık kılçığı kök neden analizi. Saha anlatımı (“her şey çöp + DÖF + personel işlemi”) daha sert; fark sorulmalı."] },
+  { ref: "PR.05.01", sub: "Satın Alma", body: ["Talep → teklif → onaylı tedarikçiden sipariş → girdi kalite kontrol → uygun malzeme depo + <b>Stok Takip Listesi (ERP)</b>. Stokta malzeme varsa satın alma ve GKK'nın atlandığı varsayımı buna dayanıyor."] },
+  { ref: "PR.20.01 · PRFR.08.02 / 08.11 / 07.23", sub: "Dış proses", body: ["Dış Proses Formu'nda <b>Dış Proses No alanı yok</b>; numara Dış Proses Takip Formu'nda (DP no, çıkış / geliş adet, uygunsuz / eksik, işlem süresi, statü).",
+      "Dış Proses GKK Formu'nun karar bölümü: <b>şartlı kabul, onarım için iade, iade, sağlam parçalar kabul</b>; red nedenleri arasında <b>gönderilen / alınan adet farkı</b> açıkça var.",
+      "Teslimat şartnamesi: proses sırasına uymamak, çizik / darbe, eksik adet koşulsuz red; tedarikçi kendi GKK'sından geçirdikten sonraki sorumluluk tedarikçide. Isıl işlemde kontrol, tedarikçi COC'sindeki sertlik değerine göre."] },
+  { ref: "TL.69 · PRFR.08.16", sub: "COC / Uygunluk Belgesi", body: ["Work Order No firma içi, <b>tek kullanımlık ve siparişe özel</b>; COC no tek kullanımlık. COC'de SOIR no (müşteri ham malzeme iş emri), FAI no (AS9102), traceable no, ölçüm yöntemi <b>CMM / MANUEL</b>.",
+      "TL.11 COC'yi “Ürün Uygunluk Belgesi” olarak adlandırıyor → “L belgesi / uygunluk belgesi” eşlemesi buradan."] },
+  { ref: "TL.04 · TLFR.04.01", sub: "Girdi kontrol", body: ["GKK formunda satın alma no, tedarikçi, irsaliye, malzeme sertifika no, ölçüler, <b>ölçüm aleti kodu + kalibrasyon no</b>. Teknik resim no yok (sahada da söylendi).",
+      "Numune: AQL tablosu (TS ISO 2859-1); tolerans ISO 2768 c."] },
+  { ref: "GRT görev tanımları", sub: "Roller", body: ["İş emrini <b>imalat şefi / usta başı</b> hazırlar (GRT.14); ilk ürün onayı üretim müdürü ve planlama sorumlusunda da geçiyor (GRT.02 / 04).",
+      "<b>Dış proses sorumlusu</b> müşteri (savunma ana firma) kalite süreçlerini yürütür ve müşteri denetimlerine katılır (GRT.27). Sevkiyat sorumlusu paketleme + dış proses takibini yapar (GRT.18). GKK sorumlusu ayrı rol, kalite kontrol müdürüne bağlı (GRT.20 / 34)."] },
+  { ref: "OASIS", sub: "web", body: ["IAQG'nin 9100 serisi sertifikalı tedarikçi veritabanı; parçayı değil, <b>tedarikçinin sertifikasını</b> doğrular. Sahte parça kontrolü KYS'de TL.11 Sahte Parça Talimatı ve TLFR.11.02 bildirim formunda."] },
+  { ref: "AS9100 8.7", sub: "web, genel pratik", body: ["Uygunsuz çıktı için kararlar: tamir / yeniden işleme, kullanım (concession, çoğu sözleşmede müşteri onaylı), tedarikçiye iade, hurda (fiziksel olarak kullanılamaz hale getirilir). PMC PR.06 bu seçeneklerle örtüşüyor."] },
+  { ref: "KM / kaynağında muayene", sub: "web", body: ["TÜBİTAK SAGE tedarikçi dokümanları kaynağında muayeneyi alıcının yaptığı, tedarikçinin ekipman sağladığı bir adım olarak tanımlıyor; muayeneden vazgeçilirse sevk izni kalite biriminden çıkıyor. PR.08.01'deki “KM” büyük ihtimalle bu."] },
+  { ref: "“Inner tool”", sub: "web", body: ["Ankara'da bu adla kaplama / ısıl işlem firması bulunamadı. Akalın Isıl İşlem OSTİM'de doğrulandı. Diyagramda genel “dış proses firması” olarak duruyor."] },
+];
+
+/* ================= STATE ================= */
+const state = {
+  scn: { denetim: true, stok: false, ozel: true, tesviye: true, markalama: true, araDis: false, ops: 2, hata: "yok" },
+  path: [], idx: 0, sel: "s01", playing: false, speed: 1, zoom: 1, hover: null,
+};
+let runId = 0;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ================= PATH ================= */
+function buildPath(scn) {
+  const p = [];
+  const add = (id, op) => p.push({ id, op });
+  add("s01");
+  if (scn.ozel) add("s02");
+  add("s03"); add("d01");
+  if (!scn.stok) { add("s04"); add("s06"); add("s07"); }
+  add("s08"); add("s09"); add("s10");
+  for (let i = 1; i <= scn.ops; i++) {
+    add("s11a", i); add("s11b", i); add("s11c", i); add("s11d", i);
+    if (scn.hata === "opRed" && i === scn.ops) { add("e1", i); add("e2"); add("s08", "yeni"); return p; }
+    if (scn.araDis && i === 1) add("s11x");
+  }
+  add("s12");
+  if (scn.tesviye) add("s13");
+  if (scn.ozel && scn.markalama) add("s14");
+  if (scn.ozel) {
+    if (scn.denetim) add("g1");
+    add("s15"); add("s16"); add("s17");
+    if (scn.hata === "dpFark") { add("e3"); add("s16"); add("s17"); }
+  }
+  add("s18");
+  if (scn.denetim) add("g2");
+  add("s19"); add("s20");
+  return p;
+}
+const pairKey = (a, b) => a + ">" + b;
+function pathPairs(path) { const out = []; for (let i = 0; i < path.length - 1; i++) out.push(pairKey(path[i].id, path[i + 1].id)); return out; }
+
+/* union of every edge any scenario can produce */
+const ALL_EDGES = (() => {
+  const set = new Set();
+  const B = [true, false];
+  for (const denetim of B) for (const stok of B) for (const ozel of B) for (const tesviye of B) for (const markalama of B) for (const araDis of B)
+    for (const ops of [1, 2]) for (const hata of ["yok", "opRed", "dpFark"])
+      pathPairs(buildPath({ denetim, stok, ozel, tesviye, markalama, araDis, ops, hata })).forEach(k => set.add(k));
+  return [...set];
+})();
+const BASE_EDGES = new Set(pathPairs(buildPath({ denetim: false, stok: false, ozel: true, tesviye: false, markalama: false, araDis: false, ops: 2, hata: "yok" })));
+
+/* ================= GEOMETRY ================= */
+const G = { COLW: 148, NODEW: 130, NODEH: 62, LANEH: 100, PADX: 26 };
+const COLS = Math.max(...STEPS.map(s => s.c)) + 1;
+const nx = s => G.PADX + s.c * G.COLW + (G.COLW - G.NODEW) / 2;
+const ny = s => LI[s.l] * G.LANEH + (G.LANEH - G.NODEH) / 2;
+const A = {
+  L: s => ({ x: nx(s), y: ny(s) + G.NODEH / 2 }),
+  R: s => ({ x: nx(s) + G.NODEW, y: ny(s) + G.NODEH / 2 }),
+  T: s => ({ x: nx(s) + G.NODEW / 2, y: ny(s) }),
+  B: s => ({ x: nx(s) + G.NODEW / 2, y: ny(s) + G.NODEH }),
+};
+const laneFree = (lane, c1, c2) => !STEPS.some(s => s.l === lane && s.c > Math.min(c1, c2) && s.c < Math.max(c1, c2));
+const SPECIAL = { "s11d>s11a": "below", "s11x>s11a": "leftUp", "e2>s08": "leftUp", "e1>e2": "straightLeft", "s11d>s11x": "downLeft", "e3>s16": "downLeft" };
+function below(a, b) {
+  const gy = Math.max(LI[a.l], LI[b.l]) * G.LANEH + G.LANEH - 7;
+  return [A.B(a), { x: A.B(a).x, y: gy }, { x: A.B(b).x, y: gy }, A.B(b)];
+}
+function route(a, b) {
+  const sp = SPECIAL[pairKey(a.id, b.id)];
+  if (sp === "below") return below(a, b);
+  if (sp === "leftUp") { const s = A.L(a), t = A.B(b); return [s, { x: t.x, y: s.y }, t]; }
+  if (sp === "straightLeft") return [A.L(a), A.R(b)];
+  if (sp === "downLeft") { const s = A.B(a), t = A.R(b); return [s, { x: s.x, y: t.y }, t]; }
+  if (b.c === a.c) return LI[b.l] > LI[a.l] ? [A.B(a), A.T(b)] : [A.T(a), A.B(b)];
+  if (b.c < a.c) return below(a, b);
+  const s = A.R(a), t = A.L(b), gap = (G.COLW - G.NODEW) / 2;
+  if (a.l === b.l) return laneFree(a.l, a.c, b.c) ? [s, t] : below(a, b);
+  if (b.c - a.c <= 1) { const xm = (s.x + t.x) / 2; return [s, { x: xm, y: s.y }, { x: xm, y: t.y }, t]; }
+  if (laneFree(b.l, a.c, b.c)) { const xm = s.x + gap; return [s, { x: xm, y: s.y }, { x: xm, y: t.y }, t]; }
+  if (laneFree(a.l, a.c, b.c)) { const xm = t.x - gap; return [s, { x: xm, y: s.y }, { x: xm, y: t.y }, t]; }
+  return below(a, b);
+}
+function roundPath(pts, r = 9) {
+  let d = `M${pts[0].x},${pts[0].y}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1], p1 = pts[i], p2 = pts[i + 1];
+    const d1 = Math.hypot(p1.x - p0.x, p1.y - p0.y), d2 = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+    const rr = Math.min(r, d1 / 2, d2 / 2);
+    if (rr < 0.5) { d += ` L${p1.x},${p1.y}`; continue; }
+    const a = { x: p1.x + (p0.x - p1.x) * rr / d1, y: p1.y + (p0.y - p1.y) * rr / d1 };
+    const b = { x: p1.x + (p2.x - p1.x) * rr / d2, y: p1.y + (p2.y - p1.y) * rr / d2 };
+    d += ` L${a.x},${a.y} Q${p1.x},${p1.y} ${b.x},${b.y}`;
+  }
+  const last = pts[pts.length - 1];
+  return d + ` L${last.x},${last.y}`;
+}
+
+/* ================= RENDER: static diagram ================= */
+const $ = sel => document.querySelector(sel);
+const stage = $("#stage"), edgeLayer = $("#edgeLayer"), svg = $("#edges");
+const W = G.PADX * 2 + COLS * G.COLW, H = LANES.length * G.LANEH;
+const nodeEls = {}, edgeEls = {}, labelEls = {};
+const isErrEdge = k => { const [a, b] = k.split(">"); return S[a].kind === "error" || S[b].kind === "error"; };
+
+function renderStatic() {
+  stage.style.width = W + "px"; stage.style.height = H + "px";
+  svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  $("#lanesCol").innerHTML = LANES.map((l, i) =>
+    `<div class="lane-label ${l.ext ? "ext" : ""}"><span class="n">K${String(i + 1).padStart(2, "0")}</span><span class="t">${l.name}</span><span class="w">${l.who}</span></div>`).join("");
+  LANES.forEach((l, i) => {
+    const band = document.createElement("div");
+    band.className = "lane-band" + (l.ext ? " ext" : "");
+    band.style.top = i * G.LANEH + "px";
+    stage.insertBefore(band, svg);
+  });
+  for (const k of ALL_EDGES) {
+    const [a, b] = k.split(">");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", roundPath(route(S[a], S[b])));
+    path.setAttribute("class", "edge" + (BASE_EDGES.has(k) ? "" : " cond") + (isErrEdge(k) ? " err" : ""));
+    path.dataset.k = k;
+    edgeLayer.appendChild(path);
+    edgeEls[k] = path;
+  }
+  for (const k of ALL_EDGES) {
+    if (!EDGE_LABELS[k]) continue;
+    const p = edgeEls[k], len = p.getTotalLength(), pt = p.getPointAtLength(len / 2);
+    const el = document.createElement("div");
+    el.className = "edge-label" + (isErrEdge(k) ? " err" : "");
+    el.textContent = EDGE_LABELS[k];
+    el.style.left = pt.x + "px"; el.style.top = pt.y + "px";
+    stage.appendChild(el);
+    labelEls[k] = el;
+  }
+  for (const s of STEPS) {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "node" + (s.kind ? " " + s.kind : "") + (s.cond ? " cond" : "");
+    el.style.left = nx(s) + "px"; el.style.top = ny(s) + "px";
+    el.dataset.id = s.id;
+    el.setAttribute("aria-label", `${s.seal} ${s.t}`);
+    el.innerHTML = `<div class="hd"><span class="seal"><span>${s.seal}</span></span><span class="t">${s.t}</span></div><span class="s">${s.s || ""}</span>` +
+      (s.warn ? `<span class="warn-tag">TEYİT</span>` : "") + (s.loop ? `<span class="opcount" hidden></span>` : "");
+    el.addEventListener("click", () => onNodeClick(s.id));
+    stage.appendChild(el);
+    nodeEls[s.id] = el;
+  }
+}
+
+/* ================= RENDER: dynamic ================= */
+function chainAt(idx) {
+  const v = {};
+  let ieCount = 0;
+  for (let i = 0; i <= idx && i < state.path.length; i++) {
+    const st = S[state.path[i].id];
+    if (st.id === "s08") {
+      ieCount++;
+      if (!v.gkk) v.gkk = "GKK-26-0097 · stok";
+      v.ie = ieCount === 1 ? SAMPLE.ie : "P00111-02 · yeni";
+      continue;
+    }
+    (st.prod || []).forEach(k => { v[k] = SAMPLE[k]; });
+  }
+  return v;
+}
+let prevChain = {};
+function renderChain() {
+  const v = chainAt(state.idx);
+  $("#chain").innerHTML = CHAIN.map(c => {
+    const filled = !!v[c.k], flash = filled && prevChain[c.k] !== v[c.k] && !reduceMotion;
+    return `<div class="link ${filled ? "filled" : ""} ${flash ? "flash" : ""}" data-k="${c.k}"><div class="k">${c.label}</div><div class="v">${v[c.k] || "—"}</div></div>`;
+  }).join("");
+  prevChain = v;
+  document.querySelectorAll(".link").forEach(el => {
+    el.addEventListener("mouseenter", () => { state.hover = el.dataset.k; renderHighlights(); });
+    el.addEventListener("mouseleave", () => { state.hover = null; renderHighlights(); });
+  });
+}
+function renderHighlights() {
+  for (const s of STEPS) {
+    const el = nodeEls[s.id];
+    el.classList.toggle("hl-prod", !!state.hover && (s.prod || []).includes(state.hover) || (state.hover === "gkk" && s.id === "s08" && state.scn.stok));
+    el.classList.toggle("hl-use", !!state.hover && (s.use || []).includes(state.hover));
+  }
+}
+function renderDiagram() {
+  const onIds = new Set(state.path.map(p => p.id));
+  const pairs = pathPairs(state.path);
+  const onPairs = new Set(pairs);
+  const donePairs = new Set(pairs.slice(0, state.idx));
+  const visited = new Set(state.path.slice(0, state.idx).map(p => p.id));
+  const cur = state.path[state.idx] ? state.path[state.idx].id : null;
+  for (const s of STEPS) {
+    const el = nodeEls[s.id];
+    el.classList.toggle("off", !onIds.has(s.id));
+    el.classList.toggle("visited", visited.has(s.id) && s.id !== cur);
+    el.classList.toggle("current", s.id === cur);
+    el.classList.toggle("selected", s.id === state.sel);
+    if (s.loop) {
+      const tag = el.querySelector(".opcount");
+      const n = state.path.filter(p => p.id === s.id).length;
+      tag.hidden = n < 2;
+      tag.textContent = "×" + n;
+    }
+  }
+  for (const k of ALL_EDGES) {
+    const p = edgeEls[k], err = isErrEdge(k);
+    p.classList.toggle("on", onPairs.has(k));
+    p.classList.toggle("off", !onPairs.has(k));
+    p.classList.toggle("done", donePairs.has(k));
+    p.setAttribute("marker-end", `url(#${donePairs.has(k) ? (err ? "ar-err" : "ar-done") : onPairs.has(k) ? (err ? "ar-err" : "ar-on") : "ar"})`);
+    if (labelEls[k]) labelEls[k].classList.toggle("off", !onPairs.has(k));
+  }
+}
+function tokenRest(i) {
+  const cur = state.path[i];
+  if (!cur) return { x: -50, y: -50 };
+  if (i === 0) { const p = A.L(S[cur.id]); return { x: p.x - 2, y: p.y }; }
+  const k = pairKey(state.path[i - 1].id, cur.id), el = edgeEls[k];
+  return el ? el.getPointAtLength(el.getTotalLength()) : A.L(S[cur.id]);
+}
+function placeToken(pt) {
+  $("#token").setAttribute("cx", pt.x); $("#token").setAttribute("cy", pt.y);
+  $("#tokenRing").setAttribute("cx", pt.x); $("#tokenRing").setAttribute("cy", pt.y);
+  const tag = $("#tokenTag"), op = currentOpLabel();
+  tag.hidden = !op; tag.textContent = op || "";
+  tag.style.left = pt.x + "px"; tag.style.top = pt.y + "px";
+}
+function currentOpLabel() {
+  const cur = state.path[state.idx];
+  if (!cur) return "";
+  if (cur.op === "yeni") return "yeni iş emri";
+  return cur.op ? "Op " + cur.op : "";
+}
+function renderPlayer() {
+  const n = state.path.length, cur = state.path[state.idx];
+  const scrub = $("#scrub");
+  scrub.max = n - 1; scrub.value = state.idx;
+  const op = currentOpLabel();
+  $("#progress").textContent = `${String(state.idx + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}${op ? " · " + op : ""}`;
+  $("#btnPlay").innerHTML = state.playing
+    ? `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span>Duraklat</span>`
+    : `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span>${state.idx >= n - 1 ? "Yeniden oynat" : "Oynat"}</span>`;
+  $("#btnPrev").disabled = state.idx === 0;
+  $("#btnNext").disabled = state.idx >= n - 1;
+  void cur;
+}
+function esc(t) { return String(t).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]); }
+function renderChamber() {
+  const s = S[state.sel];
+  const lane = LANES[LI[s.l]];
+  const occ = state.path.map((p, i) => p.id === s.id ? i : -1).filter(i => i >= 0);
+  const forms = s.forms && s.forms.length
+    ? `<table class="forms">${s.forms.map(f => `<tr><td class="code">${f[0]}</td><td>${f[1]}</td><td style="text-align:right"><span class="st ${f[2]}">${f[2] === "saha" ? "sahada geçti" : "sadece KYS"}</span></td></tr>`).join("")}</table>`
+    : `<div class="empty">Bu adıma bağlı form yok.</div>`;
+  const nums = (s.prod || []).map(k => `<span class="num p" title="bu adımda üretilir">${CHAIN.find(c => c.k === k).label} · üretir</span>`)
+    .concat((s.use || []).map(k => `<span class="num" title="bu adımda kullanılır">${CHAIN.find(c => c.k === k).label}</span>`)).join("");
+  $("#chamber").innerHTML = `
+    <div class="ch-head">
+      <span class="seal">${s.seal}</span>
+      <div><h2>${s.t}</h2><div class="lane">${lane.name} · ${s.who || lane.who}</div></div>
+      <span class="spacer"></span>
+      ${occ.length ? `<span class="mono hint">akışta ${occ.length > 1 ? occ.length + " kez · " : ""}adım ${occ.map(i => i + 1).join(", ")}</span>` : `<span class="st open">bu senaryoda yok</span>`}
+      <button class="icon-btn" id="chPrev" type="button" aria-label="Önceki adım"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button class="icon-btn" id="chNext" type="button" aria-label="Sonraki adım"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+    <div class="ch-body">
+      <div class="ch-col">
+        ${s.cond ? `<div class="callout cond" style="margin-bottom:12px"><b>Koşullu:</b> ${s.cond}</div>` : ""}
+        <div class="h3">Ne oluyor</div>
+        <ul>${s.desc.map(d => `<li>${d}</li>`).join("")}</ul>
+        ${s.quote ? `<div class="h3">Ham saha notundan</div><p class="quote">“${esc(s.quote)}”</p>` : ""}
+        ${s.warn ? `<div class="h3">Teyit edilecek</div><div class="callout warn">${s.warn}</div>` : ""}
+      </div>
+      <div class="ch-col">
+        <div class="h3">Formlar / belgeler</div>
+        ${forms}
+        <div class="h3">Numara zinciri</div>
+        ${nums ? `<div class="nums">${nums}</div>` : `<div class="empty">Numara üretmiyor, kullanmıyor.</div>`}
+        ${s.kys ? `<div class="h3">KYS'de</div><div class="kys">${s.kys}</div>` : ""}
+      </div>
+    </div>`;
+  $("#chPrev").onclick = () => stepTo(state.idx - 1);
+  $("#chNext").onclick = () => stepTo(state.idx + 1);
+}
+function renderAll() { renderDiagram(); renderChain(); renderPlayer(); renderChamber(); renderHighlights(); placeToken(tokenRest(state.idx)); }
+
+function scrollToNode(id) {
+  const sc = $("#scroller"), z = state.zoom, s = S[id];
+  const x = (nx(s) + G.NODEW / 2 + 184) * z - sc.clientWidth / 2;
+  const y = (ny(s) + G.NODEH / 2) * z - sc.clientHeight / 2;
+  sc.scrollTo({ left: Math.max(0, x), top: Math.max(0, y), behavior: reduceMotion ? "auto" : "smooth" });
+}
+
+/* ================= PLAYBACK ================= */
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function animateEdge(k, dur) {
+  const el = edgeEls[k];
+  if (!el || reduceMotion || dur <= 0) return Promise.resolve();
+  const len = el.getTotalLength();
+  return new Promise(res => {
+    const t0 = performance.now(), my = runId;
+    const tick = now => {
+      if (my !== runId) return res();
+      const t = Math.min(1, (now - t0) / dur), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      placeToken(el.getPointAtLength(len * e));
+      t < 1 ? requestAnimationFrame(tick) : res();
+    };
+    requestAnimationFrame(tick);
+  });
+}
+async function play() {
+  if (state.idx >= state.path.length - 1) { state.idx = 0; state.sel = state.path[0].id; prevChain = {}; renderAll(); await sleep(250); }
+  state.playing = true; renderPlayer();
+  const my = ++runId;
+  while (state.playing && my === runId && state.idx < state.path.length - 1) {
+    const k = pairKey(state.path[state.idx].id, state.path[state.idx + 1].id);
+    scrollToNode(state.path[state.idx + 1].id);
+    await animateEdge(k, 720 / state.speed);
+    if (my !== runId) return;
+    state.idx++; state.sel = state.path[state.idx].id;
+    renderAll();
+    await sleep(520 / state.speed);
+  }
+  if (my === runId) { state.playing = false; renderPlayer(); }
+}
+function pause() { state.playing = false; runId++; renderPlayer(); placeToken(tokenRest(state.idx)); }
+function stepTo(i) {
+  if (i < 0 || i >= state.path.length) return;
+  pause();
+  state.idx = i; state.sel = state.path[i].id;
+  renderAll(); scrollToNode(state.sel);
+}
+function onNodeClick(id) {
+  const first = state.path.findIndex((p, i) => p.id === id && i >= state.idx);
+  const any = first >= 0 ? first : state.path.findIndex(p => p.id === id);
+  if (any >= 0) stepTo(any);
+  else { pause(); state.sel = id; renderAll(); }
+  $("#chamber").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+}
+
+/* ================= CONTROLS ================= */
+function syncControls() {
+  document.querySelectorAll(".chip-tg").forEach(b => {
+    b.setAttribute("aria-pressed", String(!!state.scn[b.dataset.k]));
+    if (b.dataset.k === "markalama") b.disabled = !state.scn.ozel;
+  });
+  $("#opVal").textContent = state.scn.ops;
+  document.querySelectorAll("#hataSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === state.scn.hata)));
+  document.querySelectorAll("#speedSeg button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.v) === state.speed)));
+}
+function scenarioChanged() {
+  pause();
+  const curId = state.path[state.idx] && state.path[state.idx].id;
+  state.path = buildPath(state.scn);
+  const keep = state.path.findIndex(p => p.id === curId);
+  state.idx = keep >= 0 ? keep : 0;
+  state.sel = state.path[state.idx].id;
+  prevChain = chainAt(state.idx);
+  syncControls(); renderAll();
+}
+document.querySelectorAll(".chip-tg").forEach(b => b.addEventListener("click", () => { state.scn[b.dataset.k] = !state.scn[b.dataset.k]; scenarioChanged(); }));
+$("#opMinus").onclick = () => { if (state.scn.ops > 1) { state.scn.ops--; scenarioChanged(); } };
+$("#opPlus").onclick = () => { if (state.scn.ops < 5) { state.scn.ops++; scenarioChanged(); } };
+document.querySelectorAll("#hataSeg button").forEach(b => b.addEventListener("click", () => { state.scn.hata = b.dataset.v; scenarioChanged(); }));
+document.querySelectorAll("#speedSeg button").forEach(b => b.addEventListener("click", () => { state.speed = Number(b.dataset.v); syncControls(); }));
+$("#btnPlay").onclick = () => state.playing ? pause() : play();
+$("#btnPrev").onclick = () => stepTo(state.idx - 1);
+$("#btnNext").onclick = () => stepTo(state.idx + 1);
+$("#btnReset").onclick = () => { prevChain = {}; stepTo(0); };
+$("#scrub").addEventListener("input", e => stepTo(Number(e.target.value)));
+function setZoom(z) { state.zoom = Math.max(.45, Math.min(1.3, z)); $("#canvas").style.zoom = state.zoom; }
+$("#zoomIn").onclick = () => setZoom(state.zoom + .1);
+$("#zoomOut").onclick = () => setZoom(state.zoom - .1);
+$("#zoomFit").onclick = () => setZoom(($("#scroller").clientWidth - 4) / (W + 184));
+document.addEventListener("keydown", e => {
+  if (!$("#view-akis").classList.contains("on") || e.target.closest("input, textarea")) return;
+  if (e.key === "ArrowRight") { e.preventDefault(); stepTo(state.idx + 1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); stepTo(state.idx - 1); }
+  else if (e.key === " " && !e.target.closest("button")) { e.preventDefault(); state.playing ? pause() : play(); }
+  else if (e.key === "Home") { e.preventDefault(); prevChain = {}; stepTo(0); }
+});
+
+/* theme */
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  $("#themeLbl").textContent = t === "dark" ? "Açık tema" : "Koyu tema";
+  try { localStorage.setItem("pmc-flow-theme", t); } catch (_) { /* file:// may block storage */ }
+}
+$("#themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+
+/* tabs */
+function showView(v) {
+  if (v !== "akis") pause();
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === v)));
+  document.querySelectorAll(".view").forEach(el => el.classList.toggle("on", el.id === "view-" + v));
+}
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => showView(t.dataset.view)));
+
+/* ================= LEDGER VIEWS ================= */
+function renderForms(filter = "all") {
+  const map = new Map();
+  for (const s of STEPS) for (const [code, name, st] of (s.forms || [])) {
+    const key = code === "—" ? name : code;
+    if (!map.has(key)) map.set(key, { code, name, st, steps: [] });
+    const r = map.get(key);
+    if (st === "saha") r.st = "saha";
+    if (!r.steps.includes(s.id)) r.steps.push(s.id);
+  }
+  const rows = [...map.values()].sort((a, b) => (a.code === "—") - (b.code === "—") || a.code.localeCompare(b.code, "tr"));
+  $("#cntForms").textContent = rows.length;
+  $("#formTable tbody").innerHTML = rows.filter(r => filter === "all" || r.st === filter).map(r => `
+    <tr><td class="code">${r.code}</td><td>${r.name}</td>
+    <td>${r.steps.map(id => `<button class="steplink" type="button" data-id="${id}"><span class="mono">${S[id].seal}</span>${S[id].t}</button>`).join("")}</td>
+    <td><span class="st ${r.st}">${r.st === "saha" ? "sahada geçti" : "sadece KYS"}</span></td></tr>`).join("");
+  document.querySelectorAll("#formTable .steplink").forEach(b => b.addEventListener("click", () => { showView("akis"); onNodeClick(b.dataset.id); }));
+}
+document.querySelectorAll("#formFilter button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#formFilter button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  renderForms(b.dataset.v);
+}));
+function renderQuestions() {
+  const item = q => `<div class="qitem"><div class="q">${q.q}</div><div class="a">${q.a}</div><div class="src">${q.src}</div></div>`;
+  const done = QUESTIONS.filter(q => q.st === "done"), open = QUESTIONS.filter(q => q.st === "open");
+  $("#qDone").innerHTML = done.map(item).join(""); $("#qOpen").innerHTML = open.map(item).join("");
+  $("#cntDone").textContent = done.length + " soru"; $("#cntOpen").textContent = open.length + " soru";
+  $("#cntQ").textContent = open.length + " açık";
+}
+function renderFindings() {
+  $("#findings").innerHTML = FINDINGS.map(f => `<div class="finding"><div class="ref">${f.ref}<small>${f.sub}</small></div><div>${f.body.map(b => `<p>${b}</p>`).join("")}</div></div>`).join("");
+}
+
+/* ================= INIT ================= */
+(function init() {
+  let t = "dark";
+  try { t = localStorage.getItem("pmc-flow-theme") || "dark"; } catch (_) { /* ignore */ }
+  setTheme(t);
+  renderStatic();
+  state.path = buildPath(state.scn);
+  syncControls(); renderAll();
+  renderForms(); renderQuestions(); renderFindings();
+})();
+</script>
+</body>
+</html>

@@ -2,3 +2,6 @@ data
 .git
 tools
 *.md
+.playwright-mcp
+.code-review-graph
+node_modules

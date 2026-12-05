@@ -1,0 +1,1773 @@
+{
+ "v": 1,
+ "title": "PMC üretim akışı",
+ "showLanes": true,
+ "showLegend": true,
+ "view": null,
+ "player": {
+  "kind": "pmc-uretim",
+  "chain": [
+   {
+    "k": "po",
+    "label": "Sipariş no"
+   },
+   {
+    "k": "gkk",
+    "label": "GKK no"
+   },
+   {
+    "k": "ie",
+    "label": "İş emri no"
+   },
+   {
+    "k": "dp",
+    "label": "Dış proses no"
+   },
+   {
+    "k": "dpgkk",
+    "label": "DP-GKK no"
+   },
+   {
+    "k": "cocf",
+    "label": "Firma CoC"
+   },
+   {
+    "k": "coc",
+    "label": "PMC COC (L belgesi)"
+   },
+   {
+    "k": "irs",
+    "label": "İrsaliye no"
+   }
+  ],
+  "sample": {
+   "po": "P00111",
+   "gkk": "GKK-26-0142",
+   "ie": "P00111-01",
+   "dp": "DP-26-0058",
+   "dpgkk": "DPGKK-26-0031",
+   "cocf": "AKL-4471",
+   "coc": "COC-26-0120",
+   "irs": "IRS-0009871"
+  }
+ },
+ "links": [
+  {
+   "label": "Formlar · sorular",
+   "href": "pmc-diagram.html"
+  }
+ ],
+ "lanes": [
+  {
+   "id": "plan",
+   "name": "Planlama",
+   "who": "Üretim planlama sorumlusu · İmalat şefi · Üretim müdürü",
+   "ext": false,
+   "y": 0,
+   "h": 140
+  },
+  {
+   "id": "depo",
+   "name": "Satın alma & Depo",
+   "who": "Satın alma sorumlusu · Depo sorumlusu",
+   "ext": false,
+   "y": 140,
+   "h": 140
+  },
+  {
+   "id": "uretim",
+   "name": "Üretim",
+   "who": "CNC / CAM operatörü · Tesviyeci · Markalama",
+   "ext": false,
+   "y": 280,
+   "h": 140
+  },
+  {
+   "id": "kalite",
+   "name": "Kalite",
+   "who": "KK mühendisi / operatörü · CMM · GKK sorumlusu",
+   "ext": false,
+   "y": 420,
+   "h": 140
+  },
+  {
+   "id": "dis",
+   "name": "Dış proses & Sevkiyat",
+   "who": "Dış proses sorumlusu · Sevkiyat / paketleme",
+   "ext": false,
+   "y": 560,
+   "h": 140
+  },
+  {
+   "id": "yonetim",
+   "name": "Yönetim",
+   "who": "Kalite kontrol müdürü · Üretim müdürü",
+   "ext": false,
+   "y": 700,
+   "h": 140
+  },
+  {
+   "id": "ext",
+   "name": "Dış taraflar",
+   "who": "Müşteri (ör. Roketsan) · Dış proses firması (ör. Akalın)",
+   "ext": true,
+   "y": 840,
+   "h": 140
+  }
+ ],
+ "types": [
+  {
+   "id": "adim",
+   "name": "Adım",
+   "shape": "round",
+   "color": "#94a3b8",
+   "dash": false
+  },
+  {
+   "id": "kosullu",
+   "name": "Koşullu adım",
+   "shape": "round",
+   "color": "#94a3b8",
+   "dash": true
+  },
+  {
+   "id": "karar",
+   "name": "Karar",
+   "shape": "diamond",
+   "color": "#818cf8",
+   "dash": false
+  },
+  {
+   "id": "dis",
+   "name": "Dış taraf / denetim",
+   "shape": "hex",
+   "color": "#38bdf8",
+   "dash": true
+  },
+  {
+   "id": "hata",
+   "name": "Hata / uygunsuzluk",
+   "shape": "round",
+   "color": "#f43f5e",
+   "dash": false
+  },
+  {
+   "id": "belge",
+   "name": "Belge / form",
+   "shape": "doc",
+   "color": "#10b981",
+   "dash": false
+  }
+ ],
+ "edgeKinds": [
+  {
+   "id": "akis",
+   "name": "Akış",
+   "color": "#94a3b8",
+   "dash": false
+  },
+  {
+   "id": "kosul",
+   "name": "Koşullu geçiş",
+   "color": "#94a3b8",
+   "dash": true
+  },
+  {
+   "id": "hata",
+   "name": "Hata yolu",
+   "color": "#f43f5e",
+   "dash": false
+  },
+  {
+   "id": "belge",
+   "name": "Belge / numara bağı",
+   "color": "#38bdf8",
+   "dash": true
+  }
+ ],
+ "marks": [
+  {
+   "id": "teyit",
+   "label": "TEYİT",
+   "name": "Sahada teyit edilecek",
+   "color": "#f59e0b"
+  },
+  {
+   "id": "ok",
+   "label": "✓",
+   "name": "Teyit edildi",
+   "color": "#10b981"
+  },
+  {
+   "id": "soru",
+   "label": "?",
+   "name": "Soru var",
+   "color": "#38bdf8"
+  },
+  {
+   "id": "sorun",
+   "label": "!",
+   "name": "Sorun / risk",
+   "color": "#f43f5e"
+  },
+  {
+   "id": "onemli",
+   "label": "★",
+   "name": "Önemli",
+   "color": "#fba23f"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "s01",
+   "x": 25,
+   "y": 38,
+   "w": 150,
+   "h": 64,
+   "title": "Proje / sipariş alındı",
+   "sub": "Sipariş takip",
+   "seal": "01",
+   "type": "adim",
+   "marks": [
+    "teyit"
+   ],
+   "note": "",
+   "detail": {
+    "who": "Satış · Üretim planlama",
+    "cond": "",
+    "desc": [
+     "Müşteri siparişi (PO) gelir, Sipariş Takip Formu'na işlenir.",
+     "Malzeme belirlenir: ne alınacak, alüminyum mu çelik mi (stok kontrolü).",
+     "<b>Denetimli mi denetimsiz mi</b> bu aşamada bellidir; bilgi projeden iş emrine taşınır."
+    ],
+    "forms": [
+     [
+      "PRFR.07.01",
+      "Teklif Formu",
+      "kys"
+     ],
+     [
+      "—",
+      "Sipariş Takip Formu",
+      "kys"
+     ]
+    ],
+    "quote": "proje aldım; önce malzeme ne alacağıma ne satacağıma bakarım, alüminyum mu çelik mi alacağım ona bakarım (stok)",
+    "kys": "PR.08.01 Üretim Planlama: müşteri siparişi alındıktan sonra Sipariş Takip Formu'na işlenir, planlanır ve İş Emri Formu açılır.",
+    "warn": "İş Emri Formu'nda denetimli / denetimsiz alanı yok; forma eklenecek.",
+    "prod": [
+     "po"
+    ],
+    "use": []
+   }
+  },
+  {
+   "id": "s02",
+   "x": 225,
+   "y": 178,
+   "w": 150,
+   "h": 64,
+   "title": "Dış işlem teklifi",
+   "sub": "TTF · PRFR.05.23",
+   "seal": "02",
+   "type": "kosullu",
+   "marks": [],
+   "note": "",
+   "detail": {
+    "who": "Satın alma / planlama",
+    "cond": "Özel proses (kaplama / ısıl işlem) varsa",
+    "desc": [
+     "Kaplama ve ısıl işlem için fiyat teklifi alınır.",
+     "Isıl işlem: gideceği yer belli, fiyat sabit, <b>kilo üzerinden</b>.",
+     "Kaplama: <b>fiyat + termin</b>; uygun fiyatlı ve termini kısa firmaya gider.",
+     "KYS'den teklif formu doldurulup firmaya gönderilir. Aynı akış proje teklifinde de geçerli."
+    ],
+    "forms": [
+     [
+      "PRFR.05.23",
+      "Teklif Talep Formu (notta “TTF3”)",
+      "saha"
+     ],
+     [
+      "PRFR.05.24",
+      "Teklif Toplama Formu",
+      "kys"
+     ]
+    ],
+    "quote": "kaplama ısıl işlem için fiyat teklifi alırım… KYS'den döküman alır doldururum, TTF3 dür mesela, formu alır teklife gönderirim",
+    "kys": "PR.20.01 Dış Kaynaklı Süreçlerin Kontrolü: dış prosesler satın alma prosedürüne göre onaylı tedarikçiden alınır.",
+    "warn": "",
+    "prod": [],
+    "use": []
+   }
+  },
+  {
+   "id": "s03",
+   "x": 425,
+   "y": 38,
+   "w": 150,
+   "h": 64,
+   "title": "Ham malzeme tanımı",
+   "sub": "çap · boy · cins",
+   "seal": "03",
+   "type": "adim",
+   "marks": [],
+   "note": "",
+   "detail": {
+    "who": "Üretim planlama",
+    "cond": "",
+    "desc": [
+     "Ham malzeme, çap ve boy belirlenir. Örnek: <span class='mono'>Ø100</span> alüminyum."
+    ],
+    "forms": [],
+    "quote": "ham malzeme belirlendi, çap ve boy belirlendi… çap 100 alüminyum",
+    "kys": "",
+    "warn": "",
+    "prod": [],
+    "use": []
+   }
+  },
+  {
+   "id": "d01",
+   "x": 615,
+   "y": 165,
+   "w": 170,
+   "h": 90,
+   "title": "Stokta var mı?",
+   "sub": "yok ↓ satın alma",
+   "seal": "K1",
+   "type": "karar",
+   "marks": [
+    "teyit"
+   ],
+   "note": "",
+   "detail": {
+    "who": "Depo · Satın alma",
+    "cond": "",
+    "desc": [
+     "<b>Yok</b> → satın alma → girdi kalite kontrol → depo.",
+     "<b>Var</b> → satın alma ve GKK atlanır; iş emrine stoktaki partinin GKK no'su yazılır."
+    ],
+    "forms": [],
+    "quote": "",
+    "kys": "PR.05.01: GKK'dan geçen malzeme depo alanına yerleştirilir ve Stok Takip Listesi'ne (ERP) düşer.",
+    "warn": "Sahada anlatılmadı; PR.05.01'e göre varsayıldı.",
+    "prod": [],
+    "use": []
+   }
+  },
+  {
+   "id": "s04",
+   "x": 825,
+   "y": 178,
+   "w": 150,
+   "h": 64,
+   "title": "Satın alma",
+   "sub": "satın alma no",
+   "seal": "04",
+   "type": "kosullu",
+   "marks": [
+    "teyit"
+   ],
+   "note": "",
+   "detail": {
+    "who": "Satın alma sorumlusu",
+    "cond": "Stokta yoksa",
+    "desc": [
+     "Malzeme talebi tedarikçilere iletilir, teklifler toplanır, onaylı tedarikçiden sipariş verilir.",
+     "<b>Satın alma no</b> girdi kontrol formuna yazılacak.",
+     "Tedarikçiden analiz / test sertifikası ve COC istenir (sahte parça önlemi)."
+    ],
+    "forms": [
+     [
+      "PRFR.05.02",
+      "Malzeme İstek Formu",
+      "kys"
+     ],
+     [
+      "PRLS.05.01",
+      "Onaylı Tedarikçi Listesi",
+      "kys"
+     ]
+    ],
+    "quote": "",
+    "kys": "PR.05.01 Satın Alma Prosedürü; TL.11 Sahte Parça Talimatı.",
+    "warn": "Satın alma adımı sahada anlatılmadı.",
+    "prod": [],
+    "use": []
+   }
+  },
+  {
+   "id": "s06",
+   "x": 1025,
+   "y": 458,
+   "w": 150,
+   "h": 64,
+   "title": "Girdi kalite kontrol",
+   "sub": "TLFR.04.01 · GKK",
+   "seal": "05",
+   "type": "kosullu",
+   "marks": [],
+   "note": "",
+   "detail": {
+    "who": "GKK sorumlusu",
+    "cond": "Stokta yoksa",
+    "desc": [
+     "Malzeme gelince KYS'den <b>Girdi Kontrol Formu</b> doldurulur; burada <b>GKK no</b> oluşur.",
+     "Formda: malzeme cinsi, satın alma no, tedarikçi, irsaliye no, malzeme sertifika no, ölçüler, <b>ölçüm aleti kodu + kalibrasyon no</b>.",
+     "Malzemeye <b>GKK etiketi</b> yapıştırılır. Kural: formda ne varsa etikette de olmalı.",
+     "Formda teknik resim no yok."
+    ],
+    "forms": [
+     [
+      "TLFR.04.01",
+      "Girdi Kontrol Formu (notta “TLRF”)",
+      "saha"
+     ],
+     [
+      "TLFR.04.02",
+      "GKK Etiketi",
+      "saha"
+     ],
+     [
+      "—",
+      "Kalibrasyon Takip Formu (ölçüm aleti)",
+      "saha"
+     ]
+    ],
+    "quote": "giriş kalite kontrol işlemi yapılır, KYS'den döküman alınır… GKK kontrol etiketi kullanıldı. Dip not: girdi kalite kontrol formunda ne varsa GKK etiketinde de olmalı. Teknik resim no yok formun içinde.",
+    "kys": "TL.04 Girdi Kontrol Talimatı: AQL numune tablosu (TS ISO 2859-1), tolerans ISO 2768 c. Uygunsuz malzeme uygunsuz ürün alanına alınır, tedarikçiye iade bekler.",
+    "warn": "",
+    "prod": [
+     "gkk"
+    ],
+    "use": []
+   }
+  },
+  {
+   "id": "s07",
+   "x": 1225,
+   "y": 178,
+   "w": 150,
+   "h": 64,
+   "title": "Depoya giriş",
+   "sub": "stok takip (ERP)",
+   "seal": "06",
+   "type": "kosullu",
+   "marks": [],
+   "note": "",
+   "detail": {
+    "who": "Depo sorumlusu",
+    "cond": "Stokta yoksa",
+    "desc": [
+     "GKK'dan geçen malzeme uygun alana yerleştirilir, stok listesine düşer."
+    ],
+    "forms": [
+     [
+      "TL.06.01",
+      "Depolama Talimatı",
+      "kys"
+     ]
+    ],
+    "quote": "",
+    "kys": "PR.05.01: uygun olan ürünler depo alanına yerleştirilir ve Stok Takip Listesi'ne düşer.",
+    "warn": "",
+    "prod": [],
+    "use": []
+   }
+  },
+  {
+   "id": "s08",
+   "x": 1425,
+   "y": 38,
+   "w": 150,
+   "h": 64,
+   "title": "İş emri açılır",
+   "sub": "PRFR.08.01",
+   "seal": "07",
+   "type": "adim",
+   "marks": [],
+   "note": "",
+   "detail": {
+    "who": "Üretim müdürü / yetkili planlamacı · İmalat şefi",
+    "cond": "",
+    "desc": [
+     "GKK “OK” denince iş emri basılır. Formun başına <b>GKK no</b> yazılır → iş emri ↔ GKK bağlanır.",
+     "<b>Özel proses alanı</b>: kaplama / ısıl işlem nereye gidecekse burada.",
+     "Operasyonlar (Op 1–5 + tesviye), makine kodu, CAM no, tahmini ve <b>planlanan üretim süresi</b> yazılır; tezgahtaki operatöre hedef olur.",
+     "Planlama ayrıca <b>Proses Kontrol Planı</b> ve <b>Kritik Kontrol Noktası</b> hazırlayıp kaliteye verir.",
+     "Formun 7 bölümü: Sipariş · Depo · Teknik doküman · İmalat planı · Kalite kontrol planı · Özel proses planı · Son kontrol/sevkiyat."
+    ],
+    "forms": [
+     [
+      "PRFR.08.01",
+      "İş Emri Formu",
+      "saha"
+     ],
+     [
+      "PRPL.08.01",
+      "Proses Kontrol Planı",
+      "saha"
+     ],
+     [
+      "PRFR.08.04",
+      "Kritik Kontrol Noktası",
+      "kys"
+     ],
+     [
+      "PRFR.08.10",
+      "Alt İş Emri",
+      "kys"
+     ]
+    ],
+    "quote": "iş emri formunda GKK no var… böylece iş emri formu ile GKK birbirine bağlanmış oldu",
+    "kys": "TL.69: Work Order No firma içi, tek kullanımlık ve siparişe özel. Karar: 1 GKK partisi → N iş emri (formda tek GKK NO alanı).",
+    "warn": "",
+    "prod": [
+     "ie"
+    ],
+    "use": [
+     "gkk",
+     "po"
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "x": 1625,
+   "y": 178,
+   "w": 150,
+   "h": 64,
+   "title": "Depodan tezgaha",
+   "sub": "GKK etiketi ile",
+   "seal": "08",
+   "type": "adim",
+   "marks": [],
+   "note": "",
+   "detail": {
+    "who": "Operatör · Depo sorumlusu",
+    "cond": "",
+    "desc": [
+     "Operatör iş emrini alır: “10 numaralı GKK etiketli malı alacağım.”",
+     "Depocu GKK etiketindeki numarayla malı bulur, <b>tabletten stoktan düşer</b>, “tezgaha verildi” diye işaretler."
+    ],
+    "forms": [
+     [
+      "PRFR.08.05",
+      "Malzeme Teslim Tutanağı",
+      "kys"
+     ]
+    ],
+    "quote": "depocu da GKK etiketinde bağladığımız numara ile gidip bu malı aldı, tablet ile stoktan düştü, tezgaha verdim diye işaretledi",
+    "kys": "",
+    "warn": "",
+    "prod": [],
+    "use": [
+     "gkk",
+     "ie"
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "x": 1825,
+   "y": 318,
+   "w": 150,
+   "h": 64,
+   "title": "Teknik doküman kontrolü",
+   "sub": "resim · model · CAM",
+   "seal": "09",
+   "type": "adim",
+   "marks": [],
+   "note": "",
+   "detail": {
+    "who": "CAM operatörü · Üretim",
+    "cond": "",
+    "desc": [
+     "İş emrinin 3. bölümü: teknik resim, katı model, CAD-CAM kontrol edilir.",
+     "Fabrika içi (iç proses) zincirin başı; iç proses = teknik doküman + imalat + kalite planı."
+    ],
+    "forms": [
+     [
+      "PRFR.08.01",
+      "İş Emri §3 Teknik Doküman Kontrolü",
+      "saha"
+     ],
+     [
+      "TL.52",
+      "CAM Oluşturma ve İş Talimatı",
+      "kys"
+     ]
+    ],
+    "quote": "",
+    "kys": "",
+    "warn": "",
+    "prod": [],
+    "use": []
+   }
+  },
+  {
+   "id": "s11a",
+   "x": 2025,
+   "y": 318,
+   "w": 150,
+   "h": 64,
+   "title": "Operasyon ayarı",
+   "sub": "makine · CAM no",
+   "seal": "10",
+   "type": "adim",
+   "marks": [],
+   "note": "",
+   "detail": {
+    "who": "CNC operatörü",
+    "cond": "",
+    "desc": [
+     "Op n başlar (ör. freze / torna). Operasyon ve makine bilgisi iş emrinde dolu gelir.",
+     "Ayar öncesi takım, sıfır noktası ve program kontrolleri yapılır."
+    ],
+    "forms": [
+     [
+      "PRFR.08.08",
+      "Operatör Kontrol Formu",
+      "kys"
+     ]
+    ],
+    "quote": "parçalar tezgahta başladı, frezede başladı, operasyon 1'e başladı; iş emri formu içinde operasyon 1 makina bilgisi torna mesela çoktan doldurulmuş oluyor",
+    "kys": "",
+    "warn": "",
+    "prod": [],
+    "use": []
+   }
+  },
+  {
+   "id": "s11b",
+   "x": 2225,
+   "y": 458,
+   "w": 150,
+   "h": 64,
+   "title": "İlk parça onayı",
+   "sub": "FAİ · ayar onayı",
+   "seal": "11",
+   "type": "adim",
+   "marks": [
+    "teyit"
+   ],
+   "note": "",
+   "detail": {
+    "who": "Kalite kontrol (CMM)",
+    "cond": "",
+    "desc": [
+     "Kalite, her operasyonun <b>ayarından sonra</b> ilk parçayı onaylar; seri imalata geçiş buna bağlı.",
+     "CMM program / rev no kaydedilir."
+    ],
+    "forms": [
+     [
+      "PRFR.08.01",
+      "İş Emri §5 Kalite Kontrol Planı",
+      "saha"
+     ],
+     [
+      "TL.10",
+      "FAI Talimatı (AS9102)",
+      "kys"
+     ]
+    ],
+    "quote": "seri imalatta ilk işten ikinci işe geçip doğru ürünü masasına koyması için kalite kontrolün onay vermesi lazım",
+    "kys": "İş Emri Formu A1 revizyonu: “İlk ürün denetimi eklendi”. GRT.02 / GRT.04: ilk ürün onayı üretim müdürü ve planlama sorumlusunun görevlerinde de geçiyor.",
+    "warn": "Ham notta operasyonlardan sonra anlatıldı; formdaki “n. OPERASYON AYAR” sütunlarına göre her operasyonun içine yerleştirildi.",
+    "prod": [],
+    "use": []
+   }
+  },
+  {
+   "id": "s11c",
+   "x": 2425,
+   "y": 318,
+   "w": 150,
+   "h": 64,
+   "title": "Üretim + operasyon kaydı",
+   "sub": "süre · adet · hurda",
+   "seal": "12",
+   "type": "adim",
+   "marks": [],
+   "note": "",
+   "detail": {
+    "who": "CNC operatörü",
+    "cond": "",
+    "desc": [
+     "Operatör doldurur: başlama, <b>ayar süresi</b>, parça başı süre, bitiş, <b>kayıp süre</b>, yapılan / <b>bozuk adet</b> + açıklama.",
+     "Müdür buradan sorar: “Ayar neden bu kadar uzun sürdü?”",
+     "Kaşe yerine personel no / tablet imzası; alanlar müşteri bazlı editlenebilir olmalı.",
+     "Uygunsuzluk olursa operasyon satırına <b>uygunsuzluk no / adet</b> yazılır."
+    ],
+    "forms": [
+     [
+      "PRFR.08.01",
+      "İş Emri §4 İmalat Planı",
+      "saha"
+     ]
+    ],
+    "quote": "tezgahtaki adam başlama tarihinden başlar doldurmaya… ayar süresi niye bu kadar uzun sürdü… yapılan adet, 3 tane bozdu falan açıklama yaz",
+    "kys": "",
+    "warn": "",
+    "prod": [],
+    "use": [
+     "ie"
+    ]
+   }
+  },
+  {
+   "id": "s11d",
+   "x": 2625,
+   "y": 318,
+   "w": 150,
+   "h": 64,
+   "title": "Proses içi ara ölçüm",
+   "sub": "PRFR.08.03",
+   "seal": "13",
+   "type": "adim",
+   "marks": [
+    "teyit"
+   ],
+   "note": "",
+   "detail": {
+    "who": "Operatör + kalite",
+    "cond": "",
+    "desc": [
+     "Operatör operasyon sırasında ara ölçüm yapar; <b>her parça</b> ölçülüp onaylanır (mühür / kaşe sütunu).",
+     "Form operatörün ve kalitenin ölçtüğü değeri yan yana gösterebilmeli.",
+     "Her operasyon kendi ara ölçümünü doldurur.",
+     "Ölçü aleti kodu → kalibrasyon kaydına bağlanır."
+    ],
+    "forms": [
+     [
+      "PRFR.08.03",
+      "Kalite Kontrol Ölçüm Formu (manuel ölçüm)",
+      "saha"
+     ],
+     [
+      "—",
+      "Kalibrasyon Takip Formu",
+      "saha"
+     ]
+    ],
+    "quote": "bir sütunda mühür kaşe onay eklenmeli, her parçada ölçüp onay vermeli… kalite ne ölçtü ben ne ölçtüm gibi",
+    "kys": "PR.08.01 Proses Kontrol: her operasyon için PKP üzerinden, Kalite Kontrol Ölçüm Formu ile taşınabilir ölçü aletleriyle kritik ölçüler kontrol edilir.",
+    "warn": "Sahadaki adı “Proses İçi Ara Ölçüm Formu”; KYS'deki karşılığı büyük ihtimalle PRFR.08.03 (kumpas / mikrometre = manuel ölçüm).",
+    "prod": [],
+    "use": []
+   }
+  },
+  {
+   "id": "s11x",
+   "x": 2425,
+   "y": 598,
+   "w": 150,
+   "h": 64,
+   "title": "Ara dış proses",
+   "sub": "PRFR.08.02",
+   "seal": "AD",
+   "type": "kosullu",
+   "marks": [
+    "teyit"
+   ],
+   "note": "",
+   "detail": {
+    "who": "Dış proses sorumlusu",
+    "cond": "Gerekirse, operasyonlar arasında",
+    "desc": [
+     "Isıl işlem, ön markalama, MT / UT / PT / RT gibi işlemler üretim arasında da dışarı gidebilir.",
+     "Sahada dış proses yalnızca sonda anlatıldı; bu dal KYS prosedüründen."
+    ],
+    "forms": [
+     [
+      "PRFR.08.02",
+      "Dış Proses Formu",
+      "kys"
+     ]
+    ],
+    "quote": "",
+    "kys": "PR.08.01 Ara Dış Proses; PRPL.08.01 Proses Kontrol Planı adımlarında da “Ara Dış Proses” var.",
+    "warn": "Sahada geçmedi; PR.08.01'deki “Ara Dış Proses” bölümünden eklendi.",
+    "prod": [],
+    "use": []
+   }
+  },
+  {
+   "id": "s12",
+   "x": 2825,
+   "y": 458,
+   "w": 150,
+   "h": 64,
+   "title": "Kalite toplu onay",
+   "sub": "operasyon ölçümleri",
+   "seal": "14",
+   "type": "adim",
+   "marks": [],
+   "note": "",
+   "detail": {
+    "who": "Kalite kontrol",
+    "cond": "",
+    "desc": [
+     "Operasyonlar bitince doküman kaliteye gider.",
+     "<b>Her operasyon birimi kendi ölçümlerini ayrı ayrı onaylatır.</b> Yetki akışı form sürecinde zaten var.",
+     "Ardından iş emri formuna dönülür."
+    ],
+    "forms": [
+     [
+      "PRFR.08.03",
+      "Kalite Kontrol Ölçüm Formu",
+      "saha"
+     ]
+    ],
+    "quote": "tüm işi bittikten sonra döküman kalite kontrole gider kalite onaylar, her operasyon birimi kendi ölçülerini ayrı ayrı onaylatır",
+    "kys": "",
+    "warn": "",
+    "prod": [],
+    "use": []
+   }
+  },
+  {
+   "id": "s13",
+   "x": 3025,
+   "y": 318,
+   "w": 150,
+   "h": 64,
+   "title": "Tesviye",
+   "sub": "TL.43",
+   "seal": "15",
+   "type": "kosullu",
+   "marks": [],
+   "note": "",
+   "detail": {
+    "who": "Tesviyeci",
+    "cond": "Varsa",
+    "desc": [
+     "Parça tesviyeciye gider, tesviye yapılır, onay kaşeleri vurulur (teknik doküman kontrolünde kolonları var).",
+     "Doküman kaliteye geri gelir."
+    ],
+    "forms": [
+     [
+      "PRFR.08.01",
+      "İş Emri §4 (TESVİYE satırı)",
+      "saha"
+     ],
+     [
+      "TL.43",
+      "Tesviye Talimatı",
+      "kys"
+     ]
+    ],
+    "quote": "tesviyesi var ise tesviyeciye gider, tesviye yapılır, onay kaşeleri vuruldu… tesviye bitti kalite kontrole geri geldi döküman",
+    "kys": "",
+    "warn": "",
+    "prod": [],
+    "use": []
+   }
+  },
+  {
+   "id": "s14",
+   "x": 3225,
+   "y": 318,
+   "w": 150,
+   "h": 64,
+   "title": "Markalama",
+   "sub": "TL.71 metal etiket",
+   "seal": "16",
+   "type": "kosullu",
+   "marks": [],
+   "note": "",
+   "detail": {
+    "who": "Markalama personeli → kaliteci",
+    "cond": "Varsa (özel prosese gidecekse)",
+    "desc": [
+     "Dışarı gidecekse markalama var mı diye bakılır (ör. parça no yazılacak).",
+     "Metal etikete parça no, iş emri no, miktar, seri no markalanır.",
+     "Kaliteci kontrol edip parça notlarını kapatır."
+    ],
+    "forms": [
+     [
+      "PRFR.08.01",
+      "İş Emri §6 Özel Proses Planı",
+      "saha"
+     ],
+     [
+      "TL.71",
+      "Metal Etiketleme Gereksinimleri",
+      "kys"
+     ]
+    ],
+    "quote": "kaplaması varsa dışarıya gidecek, o zaman markalaması var mı diye bakıyor… markalama personeli markalıyor, sonra kaliteci kontrol edip parça notlarını kontrol edip bitiriyor",
+    "kys": "",
+    "warn": "",
+    "prod": [],
+    "use": [
+     "ie"
+    ]
+   }
+  },
+  {
+   "id": "g1",
+   "x": 3425,
+   "y": 878,
+   "w": 150,
+   "h": 64,
+   "title": "Müşteri denetimi 1",
+   "sub": "iç proses sonu",
+   "seal": "D1",
+   "type": "dis",
+   "marks": [],
+   "note": "",
+   "detail": {
+    "who": "Müşteri denetçisi · dış proses sorumlusu eşlik eder",
+    "cond": "Denetimli projede",
+    "desc": [
+     "İç proses (teknik doküman + imalat + kalite planı) bitince, <b>dışarı göndermeden önce</b> müşteri denetimi istenebilir (ör. Roketsan).",
+     "GRT.27: müşteri ve 3. taraf denetimlerini <b>dış proses sorumlusu</b> yürütür."
+    ],
+    "forms": [],
+    "quote": "iç proses bitince dışa gitmeden denetim isteyebiliyoruz müşteriden, örneğin Roketsan'dan denetim istiyoruz",
+    "kys": "",
+    "warn": "",
+    "prod": [],
+    "use": []
+   }
+  },
+  {
+   "id": "s15",
+   "x": 3625,
+   "y": 598,
+   "w": 150,
+   "h": 64,
+   "title": "Dış proses gönderimi",
+   "sub": "PRFR.08.02 · DP no",
+   "seal": "17",
+   "type": "kosullu",
+   "marks": [
+    "teyit"
+   ],
+   "note": "",
+   "detail": {
+    "who": "Dış proses sorumlusu · paketlemeci",
+    "cond": "Özel proses varsa",
+    "desc": [
+     "İş dış proses sorumlusuna gider; paketlemeci paketler.",
+     "<b>Dış Proses Formu</b> doldurulur: firma, proses tanımı, proses sırası, teslimat şartnamesi.",
+     "<b>İş emri no ↔ dış proses no</b> bağlanır. Numara Dış Proses Takip Formu'nda 1'er artar.",
+     "İş emri bu aşamada hâlâ açık."
+    ],
+    "forms": [
+     [
+      "PRFR.08.02",
+      "Dış Proses Formu",
+      "saha"
+     ],
+     [
+      "PRFR.07.23",
+      "Dış Proses Takip Formu (DP no defteri)",
+      "kys"
+     ]
+    ],
+    "quote": "dış process sorumlusuna gider, paketlemeciye gider… iş emri no ile dış process no bağlanır, nereye gidecek, inner tool'a gidecek diyelim",
+    "kys": "",
+    "warn": "İstek: Dış Proses Formu'nda “Dış Proses No” alanı yok; eklenecek (notta “dış proses no f satırı”).",
+    "prod": [
+     "dp"
+    ],
+    "use": [
+     "ie"
+    ]
+   }
+  },
+  {
+   "id": "s16",
+   "x": 3825,
+   "y": 878,
+   "w": 150,
+   "h": 64,
+   "title": "Dış proses firması",
+   "sub": "kaplama / ısıl işlem",
+   "seal": "18",
+   "type": "dis",
+   "marks": [
+    "teyit"
+   ],
+   "note": "",
+   "detail": {
+    "who": "Onaylı tedarikçi (ör. Akalın Isıl İşlem)",
+    "cond": "Özel proses varsa",
+    "desc": [
+     "Firma işlemi yapar. Örnekteki “inner tool” da bir dış işlem / firma olarak düşünüldü.",
+     "Firma <b>CoC</b> numarasını e-posta ile bildirir ve kendi <b>ısıl işlem formunu</b> vermek zorundadır.",
+     "Teslimat şartnamesi: proses sırasına uyulmaması, çizik / darbe, eksik adet koşulsuz red sebebi."
+    ],
+    "forms": [],
+    "quote": "",
+    "kys": "",
+    "warn": "“Inner tool” ne olduğu belirsiz; web'de bu adla kaplama / ısıl işlem firması bulunamadı.",
+    "prod": [
+     "cocf"
+    ],
+    "use": []
+   }
+  },
+  {
+   "id": "s17",
+   "x": 4025,
+   "y": 458,
+   "w": 150,
+   "h": 64,
+   "title": "Dış proses GKK",
+   "sub": "PRFR.08.11",
+   "seal": "19",
+   "type": "kosullu",
+   "marks": [],
+   "note": "",
+   "detail": {
+    "who": "GKK personeli",
+    "cond": "Özel proses varsa",
+    "desc": [
+     "Dönüşte Dış Proses GKK Formu doldurulur, <b>DP-GKK no</b> verilir.",
+     "Teslim edilen / teslim alınan adet, irsaliye, <b>CoC no</b>, seri nolar, yapılan işlem; görsel, adet, sertifika kontrolü.",
+     "Firmanın ısıl işlem formu bu forma bağlanır.",
+     "Kaplama öncesi / sonrası ölçü: Dış Proses Ölçüm Raporu. Parçaya DP-GKK etiketi."
+    ],
+    "forms": [
+     [
+      "PRFR.08.11",
+      "Dış Proses GKK Formu",
+      "saha"
+     ],
+     [
+      "PRFR.08.09",
+      "Dış Proses Ölçüm Raporu",
+      "kys"
+     ],
+     [
+      "TLFR.05.10",
+      "Dış Proses GKK Etiketi",
+      "kys"
+     ]
+    ],
+    "quote": "dış process GKK numarası veriyoruz, kaç adet vermişsin kaç adet alıyorsun, CoC no… gönderdiğimiz firma örneğin Akalın kendi ısıl işlem formunu bize vermek zorunda",
+    "kys": "PR.20.01: ısıl işlemde sertlik kontrolü tedarikçi COC'sine göre; kaplamada akıntı, ton farkı, maskeleme, kalınlık kontrol edilir.",
+    "warn": "",
+    "prod": [
+     "dpgkk"
+    ],
+    "use": [
+     "dp",
+     "cocf",
+     "ie"
+    ]
+   }
+  },
+  {
+   "id": "e3",
+   "x": 4225,
+   "y": 738,
+   "w": 150,
+   "h": 64,
+   "title": "DP kabul kararı",
+   "sub": "adet farkı / hata",
+   "seal": "H2",
+   "type": "hata",
+   "marks": [
+    "teyit"
+   ],
+   "note": "",
+   "detail": {
+    "who": "Kalite · dış proses sorumlusu",
+    "cond": "Adet farkı veya hata çıkarsa",
+    "desc": [
+     "PRFR.08.11 kararları: <b>Şartlı kabul · Onarım için iade · İade · Sağlam parçalar kabul</b>.",
+     "Formdaki red nedenleri: teknik resim uygunsuzluğu, ambalaj hatası, <b>gönderilen / alınan adet farkı</b>, eksik sertifika, sahte parça şüphesi.",
+     "Diyagramdaki senaryo: onarım için iade → firmaya geri → yeniden DP-GKK."
+    ],
+    "forms": [
+     [
+      "PRFR.08.11",
+      "Dış Proses GKK Formu (karar bölümü)",
+      "saha"
+     ],
+     [
+      "PRFR.06.01",
+      "Uygun Olmayan Ürün Formu",
+      "saha"
+     ]
+    ],
+    "quote": "",
+    "kys": "",
+    "warn": "Sahada anlatılmadı; uygunsuzluk yolu varsayıldı.",
+    "prod": [],
+    "use": []
+   }
+  },
+  {
+   "id": "s18",
+   "x": 4425,
+   "y": 458,
+   "w": 150,
+   "h": 64,
+   "title": "Son kontrol + COC",
+   "sub": "%100 · CMM · COC",
+   "seal": "20",
+   "type": "adim",
+   "marks": [
+    "teyit"
+   ],
+   "note": "",
+   "detail": {
+    "who": "Kalite kontrol operatörü / mühendisi",
+    "cond": "",
+    "desc": [
+     "Dış prosesten gelen malzeme CMM odasında <b>%100</b> ölçülür, CMM raporu alınır.",
+     "Kontrol / kabul adedi iş emrinin 7. bölümüne yazılır.",
+     "Doküman kontrolü sonrası <b>COC (Uygunluk Belgesi, “L belgesi”)</b> hazırlanır: ölçüm CMM / MANUEL, iş emri no, FAI no, sertifika no."
+    ],
+    "forms": [
+     [
+      "PRFR.08.01",
+      "İş Emri §7 Son Kontrol",
+      "saha"
+     ],
+     [
+      "PRFR.08.16",
+      "COC Sertifikası",
+      "saha"
+     ],
+     [
+      "PRFR.08.24",
+      "COC Uygunluk Sertifikası (İngilizce)",
+      "saha"
+     ],
+     [
+      "PRFR.08.18",
+      "Son Kontrol ve Deney Rapor Formu",
+      "kys"
+     ]
+    ],
+    "quote": "parça kaliteye geri geldi… denetimsizse son kontrolüne geri veriyor, paketlemeye verip gönderiyor, son ölçü kontrol yapıp sevkiyata veriyor",
+    "kys": "PR.08.01 Son Kontrol; TL.69 COC Hazırlama Talimatı (COC no tek kullanımlık).",
+    "warn": "“L belgesi = COC” eşlemesi varsayım; teyit edilecek.",
+    "prod": [
+     "coc"
+    ],
+    "use": [
+     "ie",
+     "dpgkk"
+    ]
+   }
+  },
+  {
+   "id": "g2",
+   "x": 4625,
+   "y": 878,
+   "w": 150,
+   "h": 64,
+   "title": "Müşteri denetimi 2",
+   "sub": "KM · son kontrol",
+   "seal": "D2",
+   "type": "dis",
+   "marks": [
+    "teyit"
+   ],
+   "note": "",
+   "detail": {
+    "who": "Müşteri denetçisi",
+    "cond": "Denetimli projede",
+    "desc": [
+     "Denetimli işte parça <b>KM bekleme alanına</b> konur; müşteri denetçisi çağrılır, denetimden geçilir.",
+     "KM = büyük ihtimalle <b>kaynağında muayene</b> (TÜBİTAK SAGE tedarikçi dokümanlarındaki kullanım)."
+    ],
+    "forms": [],
+    "quote": "eğer denetim varsa bu parçaya, Roketsan'sa mesela, denetim çağırıyorsun ve denetimden geçiyorsun",
+    "kys": "PR.08.01: “Denetim var ise KM bekleme alanına, yok ise Sevkiyat Bekleme Alanına yerleştirilir.”",
+    "warn": "KM kısaltması teyit edilecek.",
+    "prod": [],
+    "use": []
+   }
+  },
+  {
+   "id": "s19",
+   "x": 4825,
+   "y": 738,
+   "w": 150,
+   "h": 64,
+   "title": "Onay damgası · iş kapanır",
+   "sub": "kalite / üretim md.",
+   "seal": "21",
+   "type": "adim",
+   "marks": [],
+   "note": "",
+   "detail": {
+    "who": "Kalite müdürü veya üretim müdürü (firmaya göre)",
+    "cond": "",
+    "desc": [
+     "Onay damgası basılır → <b>iş kapanır</b>.",
+     "Damga sevkiyattan <b>önce</b> basılır."
+    ],
+    "forms": [
+     [
+      "PRFR.08.01",
+      "İş Emri Formu (onay)",
+      "saha"
+     ]
+    ],
+    "quote": "en sonda da kalite müdürü ya da üretim müdürü, firmaya göre değişir, bu onay damgasını basar ve iş kapanır",
+    "kys": "",
+    "warn": "",
+    "prod": [],
+    "use": [
+     "ie"
+    ]
+   }
+  },
+  {
+   "id": "s20",
+   "x": 5025,
+   "y": 598,
+   "w": 150,
+   "h": 64,
+   "title": "Paketleme + sevkiyat",
+   "sub": "irsaliye · COC",
+   "seal": "22",
+   "type": "adim",
+   "marks": [],
+   "note": "",
+   "detail": {
+    "who": "Sevkiyat sorumlusu",
+    "cond": "",
+    "desc": [
+     "Paketleme, sevk etiketi, son kontrol listesi.",
+     "<b>Müşteri sevkiyat onayıyla</b> irsaliye + COC ile sevk edilir.",
+     "İrsaliye no iş emrinin 7. bölümüne yazılır."
+    ],
+    "forms": [
+     [
+      "TL.27",
+      "Paketleme ve Sevkiyat Talimatı",
+      "kys"
+     ],
+     [
+      "TLFR.05.11",
+      "Güvenli Sevkiyat Etiketi",
+      "kys"
+     ]
+    ],
+    "quote": "",
+    "kys": "PR.08.01: Müşteri sevkiyat onayıyla irsaliye ile birlikte sevki gerçekleşir.",
+    "warn": "",
+    "prod": [
+     "irs"
+    ],
+    "use": [
+     "ie",
+     "coc"
+    ]
+   }
+  },
+  {
+   "id": "e1",
+   "x": 2625,
+   "y": 738,
+   "w": 150,
+   "h": 64,
+   "title": "Uygunsuzluk + DÖF",
+   "sub": "PRFR.06.01",
+   "seal": "H1",
+   "type": "hata",
+   "marks": [
+    "teyit"
+   ],
+   "note": "",
+   "detail": {
+    "who": "Kalite · Kalite müdürü",
+    "cond": "Hata bulunursa",
+    "desc": [
+     "Ör. Op 1-2-3 geçti, <b>Op 1'in hatası Op 3'te</b> görüldü → uygunsuzluk formu.",
+     "Sahada anlatılan: iş geriye dönük <b>red</b>, <b>her şey hurda</b>, personel hakkında işlem, <b>DÖF</b>.",
+     "Prosedür farkı: PR.06.01 dört karar tanır (tamir / yeniden işleme, müşteri onayıyla kullanım, hurda, dış kaynaklı yeniden işleme); kalite müdürü onaylar. DÖF prosedüre göre tekrarlayan / kritik uygunsuzlukta açılır."
+    ],
+    "forms": [
+     [
+      "PRFR.06.01",
+      "Uygun Olmayan Ürün Formu",
+      "saha"
+     ],
+     [
+      "PRFR.06.03",
+      "Uygun Olmayan Ürün Etiketi (kırmızı)",
+      "kys"
+     ],
+     [
+      "PRFR.10.09",
+      "Düzeltici ve Önleyici Faaliyet Formu (DÖF)",
+      "saha"
+     ]
+    ],
+    "quote": "operasyon 1 2 3 geçti, 3'ten geri dönüyor, 1'in hatasını 3'te görüyoruz; uygunsuzluk dolduruluyor ve geriye dönük tamamen red yiyip personel hakkında işlem yapılıyor",
+    "kys": "",
+    "warn": "Saha pratiği (“her şey çöp”) ile PR.06.01'deki karar seçenekleri farklı; sorulacak.",
+    "prod": [],
+    "use": [
+     "ie"
+    ]
+   }
+  },
+  {
+   "id": "e2",
+   "x": 2025,
+   "y": 738,
+   "w": 150,
+   "h": 64,
+   "title": "Hurda + yeni iş emri",
+   "sub": "baştan",
+   "seal": "H1b",
+   "type": "hata",
+   "marks": [
+    "teyit"
+   ],
+   "note": "",
+   "detail": {
+    "who": "Kalite müdürü · Planlama",
+    "cond": "Red sonrası",
+    "desc": [
+     "Reddedilen parti hurdaya ayrılır (fiziksel olarak kullanılamaz hale getirilir).",
+     "Sipariş <b>yeni iş emriyle baştan</b> karşılanır."
+    ],
+    "forms": [
+     [
+      "PRFR.07.07",
+      "Hurda Malzeme Tutanağı",
+      "kys"
+     ]
+    ],
+    "quote": "",
+    "kys": "",
+    "warn": "Ali'nin tahmini; sahada araştırılacak.",
+    "prod": [],
+    "use": []
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "from": "s01",
+   "to": "s02",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "akis"
+  },
+  {
+   "id": "e1",
+   "from": "s02",
+   "to": "s03",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "akis"
+  },
+  {
+   "id": "e2",
+   "from": "s03",
+   "to": "d01",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "akis"
+  },
+  {
+   "id": "e3",
+   "from": "d01",
+   "to": "s08",
+   "fs": "r",
+   "ts": "l",
+   "label": "stokta var",
+   "kind": "kosul"
+  },
+  {
+   "id": "e4",
+   "from": "s08",
+   "to": "s09",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "akis"
+  },
+  {
+   "id": "e5",
+   "from": "s09",
+   "to": "s10",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "akis"
+  },
+  {
+   "id": "e6",
+   "from": "s10",
+   "to": "s11a",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "akis"
+  },
+  {
+   "id": "e7",
+   "from": "s11a",
+   "to": "s11b",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "akis"
+  },
+  {
+   "id": "e8",
+   "from": "s11b",
+   "to": "s11c",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "akis"
+  },
+  {
+   "id": "e9",
+   "from": "s11c",
+   "to": "s11d",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "akis"
+  },
+  {
+   "id": "e10",
+   "from": "s11d",
+   "to": "s11x",
+   "fs": "b",
+   "ts": "r",
+   "label": "ara dış proses",
+   "kind": "kosul"
+  },
+  {
+   "id": "e11",
+   "from": "s11x",
+   "to": "s12",
+   "fs": "r",
+   "ts": "l",
+   "label": "dönüş",
+   "kind": "kosul"
+  },
+  {
+   "id": "e12",
+   "from": "s12",
+   "to": "s13",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "kosul"
+  },
+  {
+   "id": "e13",
+   "from": "s13",
+   "to": "s14",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "kosul"
+  },
+  {
+   "id": "e14",
+   "from": "s14",
+   "to": "g1",
+   "fs": "r",
+   "ts": "l",
+   "label": "denetimli",
+   "kind": "kosul"
+  },
+  {
+   "id": "e15",
+   "from": "g1",
+   "to": "s15",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "kosul"
+  },
+  {
+   "id": "e16",
+   "from": "s15",
+   "to": "s16",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "akis"
+  },
+  {
+   "id": "e17",
+   "from": "s16",
+   "to": "s17",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "akis"
+  },
+  {
+   "id": "e18",
+   "from": "s17",
+   "to": "s18",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "akis"
+  },
+  {
+   "id": "e19",
+   "from": "s18",
+   "to": "g2",
+   "fs": "r",
+   "ts": "l",
+   "label": "denetimli",
+   "kind": "kosul"
+  },
+  {
+   "id": "e20",
+   "from": "g2",
+   "to": "s19",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "kosul"
+  },
+  {
+   "id": "e21",
+   "from": "s19",
+   "to": "s20",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "akis"
+  },
+  {
+   "id": "e22",
+   "from": "s11d",
+   "to": "e1",
+   "fs": "b",
+   "ts": "t",
+   "label": "hata",
+   "kind": "hata"
+  },
+  {
+   "id": "e23",
+   "from": "e1",
+   "to": "e2",
+   "fs": "l",
+   "ts": "r",
+   "label": "red",
+   "kind": "hata"
+  },
+  {
+   "id": "e24",
+   "from": "e2",
+   "to": "s08",
+   "fs": "l",
+   "ts": "b",
+   "label": "yeni iş emri",
+   "kind": "hata"
+  },
+  {
+   "id": "e25",
+   "from": "s17",
+   "to": "e3",
+   "fs": "r",
+   "ts": "l",
+   "label": "adet farkı",
+   "kind": "hata"
+  },
+  {
+   "id": "e26",
+   "from": "e3",
+   "to": "s16",
+   "fs": "b",
+   "ts": "r",
+   "label": "onarım için iade",
+   "kind": "hata"
+  },
+  {
+   "id": "e27",
+   "from": "s11x",
+   "to": "s11a",
+   "fs": "l",
+   "ts": "b",
+   "label": "dönüş",
+   "kind": "kosul"
+  },
+  {
+   "id": "e28",
+   "from": "s11d",
+   "to": "s12",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "akis"
+  },
+  {
+   "id": "e29",
+   "from": "s11d",
+   "to": "s11a",
+   "fs": "b",
+   "ts": "b",
+   "label": "sonraki operasyon",
+   "kind": "akis"
+  },
+  {
+   "id": "e30",
+   "from": "s13",
+   "to": "g1",
+   "fs": "r",
+   "ts": "l",
+   "label": "denetimli",
+   "kind": "kosul"
+  },
+  {
+   "id": "e31",
+   "from": "s12",
+   "to": "s14",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "kosul"
+  },
+  {
+   "id": "e32",
+   "from": "s12",
+   "to": "g1",
+   "fs": "r",
+   "ts": "l",
+   "label": "denetimli",
+   "kind": "kosul"
+  },
+  {
+   "id": "e33",
+   "from": "s01",
+   "to": "s03",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "kosul"
+  },
+  {
+   "id": "e34",
+   "from": "s13",
+   "to": "s18",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "kosul"
+  },
+  {
+   "id": "e35",
+   "from": "s12",
+   "to": "s18",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "kosul"
+  },
+  {
+   "id": "e36",
+   "from": "d01",
+   "to": "s04",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "akis"
+  },
+  {
+   "id": "e37",
+   "from": "s04",
+   "to": "s06",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "akis"
+  },
+  {
+   "id": "e38",
+   "from": "s06",
+   "to": "s07",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "akis"
+  },
+  {
+   "id": "e39",
+   "from": "s07",
+   "to": "s08",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "akis"
+  },
+  {
+   "id": "e40",
+   "from": "s14",
+   "to": "s15",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "kosul"
+  },
+  {
+   "id": "e41",
+   "from": "s18",
+   "to": "s19",
+   "fs": "r",
+   "ts": "l",
+   "label": "denetimsiz",
+   "kind": "akis"
+  },
+  {
+   "id": "e42",
+   "from": "s13",
+   "to": "s15",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "kosul"
+  },
+  {
+   "id": "e43",
+   "from": "s12",
+   "to": "s15",
+   "fs": "r",
+   "ts": "l",
+   "label": "",
+   "kind": "akis"
+  }
+ ],
+ "notes": [
+  {
+   "id": "o1",
+   "x": 0,
+   "y": -190,
+   "w": 360,
+   "h": 150,
+   "color": "#fde68a",
+   "text": "Çalışma tahtası\n• Boş alanı ya da orta tuşla sürükle: kaydır · Ctrl+tekerlek: yakınlaş · F: tam ekran\n• B: sürükleyerek kutu çiz · kenardaki noktadan ok çek (notlardan da)\n• O: akışı oynat · sağ panelde saha / KYS / teyit renkli\n• Not şeridindeki iğne: notu sabitle\nBu notu silebilirsin (seç, Delete)."
+  },
+  {
+   "id": "o2",
+   "x": 2010,
+   "y": 160,
+   "w": 300,
+   "h": 96,
+   "color": "#93c5fd",
+   "text": "10 → 13 her operasyon için tekrarlanır (iş emrinde Op 1–5 + tesviye). Ara dış proses gerekirse operasyonlar arasında."
+  }
+ ],
+ "strokes": []
+}

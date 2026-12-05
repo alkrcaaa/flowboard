@@ -5,6 +5,13 @@ services:
     container_name: flowboard
     restart: unless-stopped
     ports:
+      # localhost only: put a TLS reverse proxy (Caddy, nginx, cloudflared) in front.
+      # Proxy on another machine: add "<LAN IP>:8090:8090" in compose.override.yml. Never 0.0.0.0.
       - "127.0.0.1:${FLOWBOARD_PORT:-8090}:8090"
+    environment:
+      # The proxy must set X-Forwarded-For (nginx: $proxy_add_x_forwarded_for).
+      TRUST_PROXY: "1"
+      # "1" once the site is served over HTTPS.
+      FORCE_SECURE_COOKIE: "${FORCE_SECURE_COOKIE:-0}"
     volumes:
       - ./data:/data
