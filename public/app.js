@@ -1319,7 +1319,7 @@ const PLAYERS = {
           if (!s[dk]) { add("m45", op); return false; }
           add("m44", op); add("m27", op); /* rework goes back to the machine, then the measurement again */
         }
-        if (!ok) return false;
+        if (!ok) { add("m29", op); add("m30", op); add("m31", op); add("m32", op); add("m43", op); add("m45", op); add("m51", op); return false; }
         add("m35", op);
         return true;
       };
@@ -1337,12 +1337,25 @@ const PLAYERS = {
       const redReview = () => {
         ["m31", "m32", "m43"].forEach(id => add(id, "son"));
         if (s.duzeltson_0 === undefined) return;
-        if (s.duzeltson_0) add("m44", "son"); else { add("m45", "son"); add("m51", "son"); }
+        if (s.duzeltson_0) { add("m44", "son"); add("m27", "son"); add("m29", "son"); add("m30", "son"); }
+        else { add("m45", "son"); add("m51", "son"); }
+      };
+      /* after rework from a customer audit rejection: the measurement at m30 must pass, then the flow walks the remaining nodes to shipment */
+      const reworkResume = () => {
+        if (s.olcumson === undefined) return false;
+        if (!s.olcumson) { add("m31", "son"); add("m32", "son"); add("m45", "son"); add("m51", "son"); return true; }
+        ["m33", "m34", "m64", "m35"].forEach(id => add(id, "son"));
+        ["m36", "m46", "m49", "m53", "m47", "m48", "m54", "m55", "m56", "m62", "m57", "m52"].forEach(id => add(id));
+        return true;
       };
       if (s.denetimli) {
         add("m53");
         if (s.denetim1 === undefined) return p;
-        if (!s.denetim1) { redReview(); return p; }
+        if (!s.denetim1) {
+          redReview();
+          if (s.duzeltson_0) { if (!reworkResume()) return p; }
+          return p;
+        }
       }
       ["m47", "m48"].forEach(id => add(id));
       if (s.sonkontrol === undefined) return p;
@@ -1352,7 +1365,11 @@ const PLAYERS = {
       if (s.denetimli) {
         add("m55"); add("m56");
         if (s.denetim2 === undefined) return p;
-        if (!s.denetim2) { redReview(); return p; }
+        if (!s.denetim2) {
+          redReview();
+          if (s.duzeltson_0) { if (!reworkResume()) return p; }
+          return p;
+        }
       }
       /* COC is prepared after the audit (user decision 2026-12-05), then stamp and shipment */
       add("m62"); add("m57"); add("m52");
@@ -1364,12 +1381,12 @@ const PLAYERS = {
       if (last === "m60" && s.gkk === undefined) return { key: "gkk", q: "Giriş kalite kontrolü (GKK) uygun mu?", yes: "Evet, uygun", no: "Hayır, red: firmaya iade" };
       if (last === "m15" && s.islahsiz === undefined) return { key: "islahsiz", q: "Hammadde ıslahsız mı? (ısıl işlem gibi bir işlem gerekiyor mu)", yes: "Evet, ıslahsız: dış prosese gider", no: "Hayır, doğrudan tezgaha" };
       const rnd = path.filter(x => x.id === "m37").length;
-      if (last === "m38" && s["dpuygun" + rnd] === undefined) return { key: "dpuygun" + rnd, q: `Dönüş ${rnd}: dış proses GKK uygun mu, adetler tam mı?`, yes: "Evet, hepsi uygun", no: "Hayır, uygunsuz parça var (örn. 5 gitti, 4 uygun)" };
+      if (last === "m38" && rnd <= 3 && s["dpuygun" + rnd] === undefined) return { key: "dpuygun" + rnd, q: `Dönüş ${rnd}: dış proses GKK uygun mu, adetler tam mı?`, yes: "Evet, hepsi uygun", no: "Hayır, uygunsuz parça var (örn. 5 gitti, 4 uygun)" };
       if (last === "m41" && s["dpkabul" + rnd] === undefined) return { key: "dpkabul" + rnd, q: `Dönüş ${rnd}: Kalite kararı`, yes: "Sağlam parçalar / şartlı kabul", no: "Onarım için iade / iade: firmaya geri" };
       const op = path[path.length - 1] && path[path.length - 1].op;
       const mr = path.filter(x => x.id === "m30" && x.op === op).length;
       const ok = "olcum" + op + (mr > 1 ? "_" + mr : "");
-      if (last === "m30" && s[ok] === undefined) return { key: ok, q: `Op ${op}: ara ölçüm uygun mu?` + (mr > 1 ? ` (yeniden işleme sonrası ${mr}. ölçüm)` : ""), yes: "Evet, uygun", no: "Hayır, uygunsuz" };
+      if (last === "m30" && s[ok] === undefined) return { key: ok, q: op === "son" ? "Yeniden işleme sonrası ölçüm uygun mu?" : `Op ${op}: ara ölçüm uygun mu?` + (mr > 1 ? ` (yeniden işleme sonrası ${mr}. ölçüm)` : ""), yes: "Evet, uygun", no: "Hayır, uygunsuz" };
       if (last === "m64" && s["araist" + op] === undefined) return { key: "araist" + op, q: `Op ${op} bitti. Müşteri ara denetim istiyor mu? (portaldan çağrılır)`, yes: "Evet, ara denetim istendi", no: "Hayır, istemiyor" };
       if (last === "m66" && s["araden" + op + "_" + mr] === undefined) return { key: "araden" + op + "_" + mr, q: `Op ${op}: müşteri ara denetimi uygun mu?`, yes: "Evet, denetçi kabul etti", no: "Hayır, denetçi reddetti" };
       if (last === "m53" && s.denetim1 === undefined) return { key: "denetim1", q: "Müşteri denetimi 1 (dışarı göndermeden önce) uygun mu?", yes: "Evet, denetçi kabul etti", no: "Hayır, denetçi reddetti" };
@@ -1401,12 +1418,13 @@ const PLAYERS = {
       if (s.denetim1 !== undefined) a.push("Müşteri denetimi 1 uygun: " + (s.denetim1 ? "Evet" : "Hayır"));
       if (s.denetim2 !== undefined) a.push("Müşteri denetimi uygun: " + (s.denetim2 ? "Evet" : "Hayır"));
       if (s.duzeltson_0 !== undefined) a.push("Denetim reddi sonrası düzeltilebilir: " + (s.duzeltson_0 ? "Evet, yeniden işleme" : "Hayır, hurda"));
+      if (s.olcumson !== undefined) a.push("Yeniden işleme sonrası ölçüm uygun: " + (s.olcumson ? "Evet" : "Hayır"));
       if (s.stok !== undefined) a.push("Stokta var mı: " + (s.stok ? "Evet" : "Hayır"));
       if (s.gkk !== undefined) a.push("GKK uygun: " + (s.gkk ? "Evet" : "Hayır, firmaya iade"));
       if (s.islahsiz !== undefined) a.push("Islahsız mı: " + (s.islahsiz ? "Evet" : "Hayır"));
       return a;
     },
-    reset(s) { delete s.stok; delete s.gkk; delete s.islahsiz; delete s.sonkontrol; delete s.denetimli; delete s.denetim2; delete s.denetim1; delete s.duzeltson_0; for (let r = 1; r <= 3; r++) { delete s["dpuygun" + r]; delete s["dpkabul" + r]; } for (let op = 1; op <= 5; op++) { delete s["olcum" + op]; delete s["sonraki" + op]; for (let r = 1; r <= 3; r++) { delete s["olcum" + op + "_" + r]; delete s["duzelt" + op + "_" + r]; delete s["araden" + op + "_" + r]; } delete s["araist" + op]; } },
+    reset(s) { delete s.stok; delete s.gkk; delete s.islahsiz; delete s.sonkontrol; delete s.denetimli; delete s.denetim2; delete s.denetim1; delete s.duzeltson_0; delete s.olcumson; for (let r = 1; r <= 3; r++) { delete s["dpuygun" + r]; delete s["dpkabul" + r]; } for (let op = 1; op <= 5; op++) { delete s["olcum" + op]; delete s["sonraki" + op]; for (let r = 1; r <= 3; r++) { delete s["olcum" + op + "_" + r]; delete s["duzelt" + op + "_" + r]; delete s["araden" + op + "_" + r]; } delete s["araist" + op]; } },
     chain(path, idx, sample) {
       const v = {};
       for (let i = 0; i <= idx && i < path.length; i++) {
